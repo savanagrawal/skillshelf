@@ -1,0 +1,70 @@
+"""Checks on the manifests that run in CI. These do not touch the network."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MANIFEST = json.loads((ROOT / "manifests" / "skills.json").read_text())
+PROFILES = json.loads((ROOT / "manifests" / "profiles.json").read_text())
+
+SKILL_NAMES = {s["name"] for s in MANIFEST["skills"]}
+REQUIRED_FIELDS = {"name", "status", "owner_type", "licence", "verified", "files", "agents", "category"}
+
+
+def test_skill_entries_have_required_fields():
+    for s in MANIFEST["skills"]:
+        missing = REQUIRED_FIELDS - set(s)
+        assert not missing, f"{s.get('name')} missing fields: {missing}"
+
+
+def test_skill_names_are_unique():
+    names = [s["name"] for s in MANIFEST["skills"]]
+    assert len(names) == len(set(names)), "duplicate skill name in manifest"
+
+
+def test_shipped_third_party_skills_have_a_licence():
+    for s in MANIFEST["skills"]:
+        if s["owner_type"] == "third_party" and s["status"] == "ship":
+            assert s["licence"] and s["licence"] != "UNKNOWN", (
+                f"{s['name']}: shipped third-party skill needs a known licence")
+
+
+def test_third_party_skills_record_an_upstream_unless_held():
+    for s in MANIFEST["skills"]:
+        if s["owner_type"] == "third_party" and s["status"] == "ship":
+            assert s.get("upstream_repository"), (
+                f"{s['name']}: shipped third-party skill needs an upstream repository")
+
+
+def test_profiles_reference_known_skills():
+    for pname, members in PROFILES["profiles"].items():
+        for m in members:
+            assert m in SKILL_NAMES, f"profile '{pname}' references unknown skill '{m}'"
+
+
+def test_default_profile_exists():
+    assert PROFILES["default"] in PROFILES["profiles"]
+
+
+def test_unshipped_skills_are_not_in_profiles():
+    unshipped = {s["name"] for s in MANIFEST["skills"] if s["status"] in ("hold", "pointer")}
+    in_profiles = {m for members in PROFILES["profiles"].values() for m in members}
+    assert not (unshipped & in_profiles), f"unshipped skills in a profile: {unshipped & in_profiles}"
+
+
+# Runnable without pytest: `python3 tests/test_manifest.py`.
+if __name__ == "__main__":
+    import sys
+
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    failed = 0
+    for fn in tests:
+        try:
+            fn()
+            print(f"pass: {fn.__name__}")
+        except AssertionError as exc:
+            failed += 1
+            print(f"FAIL: {fn.__name__}: {exc}")
+    print(f"\n{len(tests) - failed}/{len(tests)} passed")
+    sys.exit(1 if failed else 0)
