@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate manifest, hashes and licences
+        run: python3 scripts/skills.py validate
+      - name: Tests
+        run: |
+          pip install pytest
+          python3 -m pytest -q
+
+  check-updates:
+    # Reports pins behind upstream. Does not fail the build; it is a weekly nudge.
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/skills.py check-updates

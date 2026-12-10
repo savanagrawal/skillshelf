@@ -1,0 +1,725 @@
+{
+  "schema_version": 1,
+  "review_policy": "Pinned copies, not auto-updated. A skill ships only when it is generic and its licence permits redistribution. 'verified' is set true only after the copy in skills/ is fetched from upstream at 'upstream_ref' and its file hashes recorded. Held skills are not published until an upstream and a redistributable licence are confirmed.",
+  "licence_notes": {
+    "web-design-guidelines": "Wrapper repo vercel-labs/agent-skills states MIT in its README but has no LICENSE file or stated copyright holder as of 2026-12-10. The bundled ruleset from vercel-labs/web-interface-guidelines is MIT, Copyright (c) 2025 Vercel Labs, confirmed from that repo's LICENSE file.",
+    "strix": "Apache-2.0, not MIT. Keep LICENSE and NOTICE in the skill folder."
+  },
+  "skills": [
+    {
+      "name": "apple-design",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/emilkowalski/skills",
+      "upstream_path": "skills/apple-design",
+      "upstream_ref": "5eb02f79fddaeb6599f0a7c793048022ea60c636",
+      "licence": "MIT",
+      "licence_holder": "Emil Kowalski",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+        "SKILL.md": "6be1c6ff92c14e4d254c31ef92ef135b6f2c57552b463779ef4136fbdb2f07b8"
+      },
+      "notes": "vendored from origin at the pinned commit",
+      "category": "design"
+    },
+    {
+      "name": "break-ui",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/emilkowalski/skills",
+      "upstream_path": "skills/break-ui",
+      "upstream_ref": "5eb02f79fddaeb6599f0a7c793048022ea60c636",
+      "licence": "MIT",
+      "licence_holder": "Emil Kowalski",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "CATALOG.md": "80522dcc81039bf317bce5adcb7b499e9d9da3c98952abb4dfb34ba6c1c32360",
+        "LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+        "SKILL.md": "31f8e9444a89707380edb4969a476bfc55801cd18f72c5b0870912a68f8d2387"
+      },
+      "notes": "vendored from origin at the pinned commit",
+      "category": "design"
+    },
+    {
+      "name": "emil-design-eng",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/emilkowalski/skills",
+      "upstream_path": "skills/emil-design-eng",
+      "upstream_ref": "5eb02f79fddaeb6599f0a7c793048022ea60c636",
+      "licence": "MIT",
+      "licence_holder": "Emil Kowalski",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+        "SKILL.md": "890c640904144ceb5ebc6cd6ba82453fb2f35f9df2b3dec14930c42a2f11e4d7"
+      },
+      "notes": "vendored from origin at the pinned commit",
+      "category": "design"
+    },
+    {
+      "name": "mobile-native",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/emilkowalski/skills",
+      "upstream_path": "skills/mobile-native",
+      "upstream_ref": "5eb02f79fddaeb6599f0a7c793048022ea60c636",
+      "licence": "MIT",
+      "licence_holder": "Emil Kowalski",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+        "SKILL.md": "a0dd9059ed4a18a3c0cb4f18eb09d0008d184aa30329e4dc7ef17312e04ee860"
+      },
+      "notes": "vendored from origin at the pinned commit",
+      "category": "design"
+    },
+    {
+      "name": "prototype",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/emilkowalski/skills",
+      "upstream_path": "skills/prototype",
+      "upstream_ref": "5eb02f79fddaeb6599f0a7c793048022ea60c636",
+      "licence": "MIT",
+      "licence_holder": "Emil Kowalski",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+        "PICKER.md": "6c1d7a8d1f34dbc83a2e2068cd49f42107f1d02fb4e80369bb4e978d1e026b8d",
+        "SKILL.md": "41921710d169e7b25d75afe62a8b7a6d5f74e5715ced165da040e53f778ab4ec"
+      },
+      "notes": "vendored from origin at the pinned commit",
+      "category": "design"
+    },
+    {
+      "name": "grill-me",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/mattpocock/skills",
+      "upstream_path": "skills/productivity/grill-me",
+      "upstream_ref": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "licence": "MIT",
+      "licence_holder": "Matt Pocock",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "SKILL.md": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+        "agents/openai.yaml": "c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b"
+      },
+      "notes": "stub that calls grilling",
+      "category": "productivity"
+    },
+    {
+      "name": "grilling",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/mattpocock/skills",
+      "upstream_path": "skills/productivity/grilling",
+      "upstream_ref": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "licence": "MIT",
+      "licence_holder": "Matt Pocock",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "SKILL.md": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb",
+        "agents/openai.yaml": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+      },
+      "notes": "",
+      "category": "productivity"
+    },
+    {
+      "name": "tdd",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/mattpocock/skills",
+      "upstream_path": "skills/engineering/tdd",
+      "upstream_ref": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "licence": "MIT",
+      "licence_holder": "Matt Pocock",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "SKILL.md": "5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0",
+        "agents/openai.yaml": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
+        "mocking.md": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+        "tests.md": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
+      },
+      "notes": "",
+      "category": "engineering"
+    },
+    {
+      "name": "codebase-design",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/mattpocock/skills",
+      "upstream_path": "skills/engineering/codebase-design",
+      "upstream_ref": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "licence": "MIT",
+      "licence_holder": "Matt Pocock",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "DEEPENING.md": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
+        "DESIGN-IT-TWICE.md": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "SKILL.md": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+        "agents/openai.yaml": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f"
+      },
+      "notes": "",
+      "category": "engineering"
+    },
+    {
+      "name": "diagnosing-bugs",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/mattpocock/skills",
+      "upstream_path": "skills/engineering/diagnosing-bugs",
+      "upstream_ref": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "licence": "MIT",
+      "licence_holder": "Matt Pocock",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+        "SKILL.md": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+        "agents/openai.yaml": "3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b",
+        "scripts/hitl-loop.template.sh": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503"
+      },
+      "notes": "",
+      "category": "engineering"
+    },
+    {
+      "name": "dotnet-webapi",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/dotnet/skills",
+      "upstream_path": "plugins/dotnet-aspnetcore/skills/dotnet-webapi",
+      "upstream_ref": "261daba987f364e334497c4fe511e3a5a3c9f000",
+      "licence": "MIT",
+      "licence_holder": ".NET Foundation and Contributors",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+        "SKILL.md": "70e10d74aa367ee63060b64edc397c5998c03da0fbdaf120f5aa8c94d373b77d"
+      },
+      "notes": "",
+      "category": "dotnet"
+    },
+    {
+      "name": "create-datadriven-aspnetcore",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/dotnet/skills",
+      "upstream_path": "plugins/dotnet-data/skills/create-datadriven-aspnetcore",
+      "upstream_ref": "261daba987f364e334497c4fe511e3a5a3c9f000",
+      "licence": "MIT",
+      "licence_holder": ".NET Foundation and Contributors",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+        "SKILL.md": "b90587c30ae832293bd25abeeb9f2df1a25dc28bbae0908e3d722086a2c7cf6a"
+      },
+      "notes": "",
+      "category": "dotnet"
+    },
+    {
+      "name": "optimizing-ef-core-queries",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/dotnet/skills",
+      "upstream_path": "plugins/dotnet-data/skills/optimizing-ef-core-queries",
+      "upstream_ref": "261daba987f364e334497c4fe511e3a5a3c9f000",
+      "licence": "MIT",
+      "licence_holder": ".NET Foundation and Contributors",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+        "SKILL.md": "a4c0d87d624f3ac1e291db0e613026815ee3247f5414ece17fd3b45600943ff7"
+      },
+      "notes": "",
+      "category": "dotnet"
+    },
+    {
+      "name": "ponytail",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/DietrichGebert/ponytail",
+      "upstream_path": "skills/ponytail",
+      "upstream_ref": "2f9ecb8af28c4a9382bf2004710a1b1078dc1ffb",
+      "licence": "MIT",
+      "licence_holder": "Dietrich Gebert",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab",
+        "SKILL.md": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509"
+      },
+      "notes": "core skill only",
+      "category": "engineering"
+    },
+    {
+      "name": "paper-notes",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/stephenturner/skill-focus",
+      "upstream_path": ".",
+      "upstream_ref": "84e521dcf0a44786500cce60bac6ddf00c63b3e8",
+      "licence": "MIT",
+      "licence_holder": "Stephen Turner",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        ".gitignore": "d47e83f9553f2914a115c14a67bf2fa1f0cc4fa6b9970435662fd817db991611",
+        "LICENSE": "804b62429f0560dd3c35cee93f52e8d30b6cfe8caacfebf2ca0b6c3459306f18",
+        "README.md": "bcf80e861099abe30dd904d39a2a099c17d35107cc18e958ac0fc871aa119647",
+        "SKILL.md": "a0bd46e26e4503a1cc78b973556c068f0c9aa8cdb6cde67adbdaa97dc4cdbde1"
+      },
+      "notes": "upstream skill 'focus', renamed to paper-notes",
+      "category": "research"
+    },
+    {
+      "name": "i-have-adhd",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/ayghri/i-have-adhd",
+      "upstream_path": "skills/i-have-adhd",
+      "upstream_ref": "658a9d0ff51e087300d864d8fa3569426337f997",
+      "licence": "MIT",
+      "licence_holder": "ayghri",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "8acbb618089b738404f76ac60fca1aaa995d9a87995eddf95f0b777acd7f7d2c",
+        "SKILL.md": "88955c019bbb1419ff4b49dbb1f80a867467de6233d7865af2e06a7d7b76c7d3",
+        "agents/gemini.toml": "e1a26c1b9f5772f8321f914407a0b1dfee47c20aa32fbb8c76e7b1d72a05f449",
+        "agents/openai.yaml": "2c51291283dcefdca43ca6b0c08172f225c7c26a9783ec444d6bdfa51ca96f8f"
+      },
+      "notes": "",
+      "category": "productivity"
+    },
+    {
+      "name": "experiment-ledger",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/anayy09/claude-research-skills",
+      "upstream_path": "experiment-ledger",
+      "upstream_ref": "9429652792fa991cf1e85045c05b42ec4f5ecffe",
+      "licence": "MIT",
+      "licence_holder": "anayy09",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "cf5bdb1fbf172bad8f53e35899b0b3e460603ec5bb919c9d7db4d7b40c81a410",
+        "README.md": "a15e884d579eb138f69294b6b00d3d7224e6bc35e4de8b4f40f78504a3428c2d",
+        "SKILL.md": "623b73f7d241a005937dec832c974fad5fa2594b022d8db1e769359e94651514",
+        "assets/config_template.yaml": "d1f4bccbe0dc0c413eaa6b8a4f2a5bb95fa567d58b51a2138d1a49053de164f1",
+        "references/manifest-spec.md": "d6cad261dd51b364dffea1f73937fd049a5e7593a81cce3b8e25bbaf9720ed63",
+        "references/preregistration.md": "ec0a10df389204f2493dadb31aec87d4456b7e354e3df7b238b3563944dbe4c4",
+        "references/reproducibility-checklist.md": "53d7f3af1dfee84f9311aa5f38fb1d2cf2b50469c7222d742cfe448a06653986",
+        "scripts/ledger.py": "d4414232765886ba2c8cb78906b6064feeeaad687b1bd2c36d828bf7a0e66f82"
+      },
+      "notes": "vendored from origin at the pinned commit",
+      "category": "research"
+    },
+    {
+      "name": "claude-seo",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/AgriciDaniel/claude-seo",
+      "upstream_path": "(selected guidance)",
+      "upstream_ref": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "licence": "MIT",
+      "licence_holder": "Daniel Agrici",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "a42b3b0253cecea9af810c5207a67b0be8c9a0cfbf52b9302c3d26b063e7a86b",
+        "PROVENANCE.md": "c3bcd5a921dd32df74023b960cda58c4be01284ab4c896127020d8513e378853",
+        "SKILL.md": "0ce787c61b4a2e9e6d40e05a07622ee299533de622ffd24fbc5171081bf7fecf",
+        "references/cwv-thresholds.md": "17bcaed25a4853eb94aaedd48d61251a7bc6cbaa36d3be4835121734e8852b58",
+        "references/eeat-framework.md": "7d1f45cc9f42e9208c936af9e0d57dbdf29e52e733b5a8bed6eb65fa19475972",
+        "references/schema-types.md": "fed009afae2148c7790dc0bb5d0d9ac3fc3f7bda65e7e537fa3aad64a2005e6b",
+        "references/seo-images.md": "7767d760322dbbca9d87faac6f3ad15d4e23fde66db851a8a644c43d032c07a5",
+        "references/seo-page.md": "f999e81ad54d3f2bf7b8c488499e55c5bafdfb8ea7f57eff0d7b210818ca441e",
+        "references/seo-schema.md": "b55317595db65034231fce3df2d25ae75f86952c68f794f5e5682b2c00d0e7ed",
+        "references/seo-sitemap.md": "dc443b3f169d42ec6d743fefa7a95c352710ee6a25d6cdf642a72dce7216a3e9",
+        "references/seo-technical.md": "ac4f78d8a6ca80c41b7a8d7611baa8ae28da47c1ed3bf3b576056235ab34deff"
+      },
+      "notes": "focused guidance adaptation (references: seo-technical, seo-page, seo-schema, seo-sitemap, seo-images); not the full plugin",
+      "category": "seo"
+    },
+    {
+      "name": "strix",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/usestrix/strix",
+      "upstream_path": "(selected guidance)",
+      "upstream_ref": "4719329",
+      "licence": "Apache-2.0",
+      "licence_holder": "Strix authors",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "7db9697134251e314bd8d39257fe170c98b3e2ad9b2ed67e97acaf9613e7b9e3",
+        "PROVENANCE.md": "8995606d2131a6c819a45daaf28ee25fa845d74b31f917f50ef093760d05eb00",
+        "SKILL.md": "ce1fe6bda4a38f5399afb147f10b76e62547745d7f65665af5b94c256b2c6b62",
+        "upstream/skills/api-security-testing/SKILL.md": "bd04c90d87be2353ebefee33363af0818746345e25c80ed36f63fcdd2b25509c",
+        "upstream/skills/fix-security-vulnerabilities-with-strix/SKILL.md": "bb1b351fd60c91e4875207f3fe4f35774ff5194261a00aea9f4752e459f24a9f",
+        "upstream/skills/penetration-testing-with-strix/SKILL.md": "d70bc1c9fc5c4557ae072467731eed0ff755a25d3e3aff958dc7d4a1ab615915",
+        "upstream/skills/web-app-penetration-testing/SKILL.md": "2e8df0b9233971c496d0c0c7660808fc717c08d4165455a0423229045389608a"
+      },
+      "notes": "guidance adaptation: scope/run/interpret a Strix pentest; the scanner and model runtime are separate, not bundled",
+      "category": "security"
+    },
+    {
+      "name": "web-design-guidelines",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/vercel-labs/agent-skills",
+      "upstream_path": "skills/web-design-guidelines",
+      "upstream_ref": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "licence": "MIT",
+      "licence_holder": "Vercel Labs",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "6cd1609c9c12233507cdd2ce0d32e9a721e3c27494951be06b90090deeeb7af2",
+        "NOTICE.md": "5dc02edacf1af737f4cde8c74ac3b7d775dfb51cc6e0cfa773f89f9d3864eca4",
+        "SKILL.md": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070",
+        "references/command.md": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234"
+      },
+      "notes": "vercel origin; LICENSE is web-interface-guidelines MIT; see NOTICE.md",
+      "category": "design"
+    },
+    {
+      "name": "web-security-review",
+      "status": "ship",
+      "owner_type": "owned",
+      "upstream_repository": null,
+      "upstream_path": null,
+      "upstream_ref": null,
+      "licence": "MIT",
+      "licence_holder": "Savan Agrawal",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "SKILL.md": "1bb938f5e1f588edc1118abffbd966bc8c4964b35ba7a8e113f86dc9da122884",
+        "references/evaluation.md": "56fd3705fca1d78bc5ef002c2ae13ef1eda403be76e3c330d4f048b8e955b227",
+        "references/technical-checks.md": "ec1d0be8b1aacb9799ce25d97f8c2471c1567b523e87388f6c44a0b7d28cca9b",
+        "references/uk-and-privacy.md": "fbbd246a84101a34b81f3861eb2785e73002d70010eb16d3fa3aef44e16d8517",
+        "references/verification.md": "240b8ce5aba9b4f5cb0cab36a54703ae5a13e208b5ef7f7101cbde72a260ff0b"
+      },
+      "notes": "original work",
+      "category": "security"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "upstream_path": ".claude/skills/ui-ux-pro-max",
+      "upstream_ref": "95b29e8302d486bb41278b3e0d3602637d7e059a",
+      "licence": "MIT",
+      "licence_holder": "Next Level Builder",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
+        "SKILL.md": "e395a1377174ffd6e2aa00a63e7e16df6afe6fcb32c2210bbac2b60117e4e0fd",
+        "data/app-interface.csv": "331e7cf2c0b222d80c566c5f255c63cb339f65bfd02e471a720f28e4864a9f08",
+        "data/catalog-summary.json": "d4ca4bdd69182bd45a55a4689ea85a5e64cec2db24de7b179c9463fb01717314",
+        "data/charts.csv": "80045f5793cbeca3b1373831851c992444a38967960cbba900c1472f1420e978",
+        "data/colors.csv": "f14cc97bc4c3527e6181b2ec3231704271249ca4ad56dcaa9bf562ab795a3dd7",
+        "data/data-provenance.json": "4b5069b0956d5c8148c1d575f1cb6a50ebaaa8b04289429a057a51e68d35b861",
+        "data/google-font-licenses.json": "35688523f2955795caa1a47c53b83099e60c1708461476f9cc3a050cf3b0148a",
+        "data/google-fonts.csv": "1c8c3b2ea1faf6a1012da463756def8b3889db33f2226f0343bb4daa80307d03",
+        "data/icons.csv": "50816c6012030178195a16ee481ebf58b47bd985d70e8ec58886cc83f6eddafc",
+        "data/landing.csv": "9a2edd3bb676c2a58f00ade7a062e285222d4297bfd847c8d5b056f0dbbf52d0",
+        "data/motion.csv": "f3fde3b915b2d9eeb7aed034ca728fc0a9cf497421b28ded07154dea69e66933",
+        "data/phosphor-icons-upstream.json": "2399325233b277b5c97a80e6a5e8941154f5d057beee4e7613db87c87d700236",
+        "data/products.csv": "2b78d254f0fe0cc137ee811df280215c257868df24d2041264624d01f747f511",
+        "data/react-performance.csv": "3d925802539abac5afeb63ae8aa1960b7229ad271b3a47caed40ab2d97ad0734",
+        "data/stacks/angular.csv": "704be83f2bad30c7e6de01afb113ffa01e0c458762f48b7102f31ba2367b5553",
+        "data/stacks/astro.csv": "2c2f55fadaafc05e04cc321c8194a1a28b656e6757fe2ba316f41b16428299c6",
+        "data/stacks/avalonia.csv": "442fca14675a020683473e7e49f08abb27b9df0765c80efe54aef61f1a4ac258",
+        "data/stacks/flutter.csv": "64dba0ac17349f28bce517a0f5f48c54d9ed2e487ec0c0258303463b382f41a0",
+        "data/stacks/html-tailwind.csv": "d05a581d20af57b8ca0104a6d31d90a07c437d500662a96c3029fc2f9a4678ee",
+        "data/stacks/javafx.csv": "2e819b8d5abdd23ad4dae0991650fdb57af497aabd68b37463aa9c442944c869",
+        "data/stacks/jetpack-compose.csv": "557d6c6e7be9f68184c546655c65c46831d7558325b7f5652f13b3d1985e7b3f",
+        "data/stacks/laravel.csv": "854ea4daa5fc61292d22235ad33b49ba3fe22423c3de8d3cb03758ffed3b59f9",
+        "data/stacks/nextjs.csv": "ecd2c27b2ea0127d203ae726060efcdd7335b5e83f96b99e4f3befbbfeebd5a4",
+        "data/stacks/nuxt-ui.csv": "9c0179d559abe39ad63b958b54cb29c82be1dd20706430476096ea8967bfa328",
+        "data/stacks/nuxtjs.csv": "3d9b54ed2d151bd9c86e9e5609b8a6f88a00c4c52fa601a30af96c49b2c4d176",
+        "data/stacks/pyside6-qss.csv": "95c9f067dc6b250ea0b0eb6175ec41fc1e366524d6971202a4b71267518ea238",
+        "data/stacks/react-native.csv": "ba31dd9c0c04da6bc02a74448bf121f9c0728ae5ba3b4d47b487778b0a1135b5",
+        "data/stacks/react.csv": "4dd176a9787e5c6306b5df94158d75955adcdc6edab41ce5286641a5842303c1",
+        "data/stacks/shadcn.csv": "e56cfde5b74907836ac3582a4779d5b7f3d206a702ab81b8669a1b668c3eeb51",
+        "data/stacks/svelte.csv": "f6e379ba802941ba26b01d4ffbe3cd39120f2587659a1d93851c707f66bc13db",
+        "data/stacks/swiftui.csv": "bdd9231ff3ad658f4e7c063e1eb49df2fd09ac8d90631a86df899b39833b9623",
+        "data/stacks/threejs.csv": "155d583b9c64da0df4b6c6cb060c02eab222505e0734d6353da02c9e2b5d982b",
+        "data/stacks/uno.csv": "a0474363e4225b5367214d5675fd3e075f137026f9500f0d04357882ef4f6d48",
+        "data/stacks/uwp.csv": "c409f08c1fbba1f1029f1acaa554e7b4471cc85517a5751c9f2e62465badcd5c",
+        "data/stacks/vue.csv": "b655f1ebb9dff2652d15981f31b1784c8a6d4759efd2815a14f3088257569f95",
+        "data/stacks/winui.csv": "e676dc1c13ee6c205c40b0746f1335150a346c7a49a0616d2545bc3d2c930c85",
+        "data/stacks/wpf.csv": "9781a9950b20333637b30a02e498b7efca21b618a3eeb8665836f3ac6e974da7",
+        "data/styles.csv": "a9b6cadbd1cb9e7cb8398a3b445e0691d01e42ed5e5efa60a5d0c08c99c8100d",
+        "data/typography.csv": "321fc446e89024488ebae96dda93efc4d2307bd8bddb240857ad51364f6782c8",
+        "data/ui-reasoning.csv": "60b8b1a0fc426d65c8d536fbd348e89e6c6484ab9cb54ddbcfe85b4339d960f9",
+        "data/ux-guidelines.csv": "03b89ae5e237ab2f23a2e9a7ecebd5d70e42776341d0d7eb7302393fbd79c26a",
+        "references/pro-rules.md": "a70245dd2ddd295d363cb162269aa692fae82ace82f435caf91ef79f5433565f",
+        "references/quick-reference.md": "96abf9945ed3f0b14a304d45a4d0a1453cce37f8130977caad0940415167eb3c",
+        "scripts/core.py": "4da8d3c084fc03326ed9eb5e29b5e83e7ef01666527b320596f5c857f7c479df",
+        "scripts/design_system.py": "80630f9b17bda3f113ee247380052b99455ae478507b5df782cb26dd7382bbab",
+        "scripts/preview.py": "da5cd285784563fc081bdf4d225c8e2e774cf1b2cfa98591d967b62656916256",
+        "scripts/reasoning_contract.py": "b8bac1af82aa280d3e06f00aabaeac4337e632996b07fed874e2b6ee6e9c5913",
+        "scripts/search.py": "29dba5894aa4252f79a04d6b14bf40ff374870ca421d77679d87f6fbfd9742f3",
+        "scripts/tests/fixtures/catalogs/google-api.json": "22d8dc81a7d6827b7e8b64b53e7d184210fb9759e8e294e0d5133c81cc460176",
+        "scripts/tests/fixtures/catalogs/google-catalog.json": "c608ad5c4084ebc50a4bbbfb69ea2456c01fd5519c457e18410fffd250ae948f",
+        "scripts/tests/fixtures/catalogs/google-existing.csv": "4e0761b839dc6b2187a370e82eddc0aed8a7ff10c09e28dd814bb3656dac595b",
+        "scripts/tests/fixtures/catalogs/google-metadata.json": "30bffc29ae348416a2de2f9c6c418e768e4578f136b0f4bac5d2f70124f2e9ba",
+        "scripts/tests/fixtures/catalogs/google-overrides.json": "6243a48a4619986768c4628e2d0c98ff195beba71ba9be5df8f0c52fc6d90c0b",
+        "scripts/tests/fixtures/catalogs/icons-curated.csv": "68362c9a700c13b96f000784a0198c1c7e117a7088a01c85744e44233038fe9d",
+        "scripts/tests/fixtures/catalogs/phosphor-core.json": "ae4d0bb076240824e1b643c2270d1f8cc0952a69502ec1e622b7dedd85b930bb",
+        "scripts/tests/fixtures/catalogs/phosphor-package.json": "500588c757d6de03e3d7e69b27a8b8b1f88ccf6bb0333e4c1e9b0d6a4f112475",
+        "scripts/tests/fixtures/catalogs/phosphor-react-exports.json": "d79f2ee0afdbc2f87776733e145df3538a16a25d7c2fba0056bb48295dad0ded",
+        "scripts/tests/fixtures/catalogs/phosphor-react-package.json": "1c57a1d76bcc0cdd3632d4c18b9c0e79576b4591df39831c9607e5d0eb4f2cec",
+        "scripts/tests/fixtures/relevance-baseline.json": "0df200fc54c1cb97a52d6775e7f501509163cea8f8b73fd7268429bc1f835afe",
+        "scripts/tests/fixtures/relevance-cases.json": "eb2b79b3a3135089ce86af5d818c275e0098f2f6c717f006b9b1d3829cb40079",
+        "scripts/tests/fixtures/relevance-thresholds.json": "1f879fe971fcdaf8fca39346be7c8d4ea90843e130a4db460fbb2965902eb136",
+        "scripts/tests/test_ambient_motion.py": "493f4070706c00549ccae15e19a880e228ec355df89e273a13bc3f55245aeb82",
+        "scripts/tests/test_ansi_display_width.py": "e65446ff0785d04df732d2baa57efcceabeec57123e1b7d9070e69613f7f7f4e",
+        "scripts/tests/test_catalog_refresh.py": "3e2ca5d12702318f641ae62d0c14f22a3bcc84d84e79b863c0e947d475604adb",
+        "scripts/tests/test_catalog_summary_line_endings.py": "fa6ff09f0ec2c99013588c77397f5082dddebe8f467e94c5f8378ec9595f4989",
+        "scripts/tests/test_chinese_script_locale.py": "bdf233100d262232d160ee6a43e810814d384a403c0715caf61b81add2c10976",
+        "scripts/tests/test_cjk_search_aliases.py": "88a415ca87ba530becb1ee7b3d8ee1f226158dffa54728b4608fcb86d80128c9",
+        "scripts/tests/test_core.py": "d32381207e90207b085c873559b79e548259aa4eb07c19cd951b8a39137d1f17",
+        "scripts/tests/test_core_data_quality.py": "3ffc6b4905c9ea26d7ac4527ab154d153584231aee71b2ae4bd017977fa09cc5",
+        "scripts/tests/test_data_contracts.py": "6c819a2596520e47f4f459ed6b763fec5fb71e35a8074563f8c35432fc5c9ced",
+        "scripts/tests/test_design_system_density.py": "8e3c5d0961af6efcca7c74f9398afd218874f3ac4bdd553d432d295688407a47",
+        "scripts/tests/test_design_system_mode.py": "63b28529bce7a07721ff58c02d26bdc90fd8154c87e8dc4b069bda6e18029921",
+        "scripts/tests/test_design_system_preview.py": "46b934abfc3eef00a0981276005033efa11b40cad9a7d0c897ca6f1ca7b242e5",
+        "scripts/tests/test_design_system_stack.py": "83d09ffe8cfbf7b265f362129f061dfe8e5e167ce5db43adaead197cabc9ca38",
+        "scripts/tests/test_design_system_tokens.py": "a23e0207074079390caf5c4720b8f4c96d8d8c4dac18a448826553fb6561b4f7",
+        "scripts/tests/test_detect_page_type.py": "535c987e6b0b8b4a064a39fa46e9db1d14f152833991759c9873ba40699f5ef0",
+        "scripts/tests/test_form_error_handling.py": "39ebda1e6d4f01e6d5a80f9143600af2cf78112cbb87c61e62aeb9cd28a29526",
+        "scripts/tests/test_ime_composition.py": "7d4fc32b18ccfca02835a48163c93a36f44f9a794d25aaca888bba0b2127c05e",
+        "scripts/tests/test_map_guidance.py": "1564c10c01676423c32de146559f7b4023423f9f374ad6f88d205debf6196e4f",
+        "scripts/tests/test_map_product_types.py": "36f70fa5cd0ed71084be2cbf2eac20f59f3304c60ba1ce8b7e8c7690a11f4d77",
+        "scripts/tests/test_native_desktop_stack_freshness.py": "3942845712b9a829323cd3568511483135f2a8c7cd79ccf61679da4b0f624dbb",
+        "scripts/tests/test_relevance_evaluator.py": "2fe56a4d6fe5fff15ff592274b0eeaba925146cefea6c0fa29d8f1b77c9aca1f",
+        "scripts/tests/test_rtl_support.py": "a539b06e1b1eb66238e42dda1fb2f6d5d859cc022cff234cadb6f53b440c3076",
+        "scripts/tests/test_search_cli_options.py": "f02d65ca968b82b43555e0b8bae80a3b70c4983ffd201513303be5fa4b98e82c",
+        "scripts/tests/test_skill_script_paths.py": "7cec24b94be771bc60bc84f8993e614bb16d4047930e1dd3d3bed91628311d44",
+        "scripts/tests/test_style_taxonomy.py": "58c14be6c741de5382e3aeca858480570ba96d374532c3b22f44851a02d3076b",
+        "scripts/tests/test_text_layout_resilience.py": "b51d32ee8a15505b87cb81957fb2d1b385e041e8beb4463c311d236bfd29ebd4",
+        "scripts/tests/test_web_stack_freshness.py": "83a6d597410f442441cdb17d0913be151404a608ada6a2487dd2bfe2fbf31e5d",
+        "scripts/validate_data.py": "78afcf554f71644cf6c2c5201fba6fded1c77c4a8e362376cf4826720374ae65"
+      },
+      "notes": "umbrella skill of the ui-ux-pro-max pack; self-contained (bundled data + search.py)",
+      "category": "design"
+    },
+    {
+      "name": "token-audit",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/murphytrueman/design-system-ops",
+      "upstream_path": "skills/token-audit",
+      "upstream_ref": "f1678981b69bb0a55d1003f494fff37e95ff6e74",
+      "licence": "MIT",
+      "licence_holder": "Murphy Trueman",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "f6e9d262ea8e219c550707bf0beb00d34e698bc3c74083a6851cb7b7f038eb39",
+        "SKILL.md": "7f55683c804ea00d83ac24721d4f4ee7541cda00144cb9623b657900fe932c04"
+      },
+      "notes": "flagship from the design-system-ops pack",
+      "category": "design-system"
+    },
+    {
+      "name": "component-audit",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/murphytrueman/design-system-ops",
+      "upstream_path": "skills/component-audit",
+      "upstream_ref": "f1678981b69bb0a55d1003f494fff37e95ff6e74",
+      "licence": "MIT",
+      "licence_holder": "Murphy Trueman",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "f6e9d262ea8e219c550707bf0beb00d34e698bc3c74083a6851cb7b7f038eb39",
+        "SKILL.md": "5e4a1b18cd7c671f451bdf65876bf6365d0eb245b8ad00e5c4e7f8838a93a5ae"
+      },
+      "notes": "flagship from the design-system-ops pack",
+      "category": "design-system"
+    },
+    {
+      "name": "drift-detection",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/murphytrueman/design-system-ops",
+      "upstream_path": "skills/drift-detection",
+      "upstream_ref": "f1678981b69bb0a55d1003f494fff37e95ff6e74",
+      "licence": "MIT",
+      "licence_holder": "Murphy Trueman",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "f6e9d262ea8e219c550707bf0beb00d34e698bc3c74083a6851cb7b7f038eb39",
+        "SKILL.md": "effe0cb47ab0301adc36a960dab6b8d669c667cef447d854326cc1dccf2067de"
+      },
+      "notes": "flagship from the design-system-ops pack",
+      "category": "design-system"
+    },
+    {
+      "name": "animations",
+      "status": "ship",
+      "owner_type": "third_party",
+      "upstream_repository": "https://github.com/emilkowalski/skills",
+      "upstream_path": "skills/*",
+      "upstream_ref": "5eb02f79fddaeb6599f0a7c793048022ea60c636",
+      "licence": "MIT",
+      "licence_holder": "Emil Kowalski",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+        "SKILL.md": "dcd709125683c17a2dec01f079fb58b188beee8d64c58f85f7e93362a4ff0c78",
+        "references/animate/LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+        "references/animate/RECIPES.md": "129cddcba35dedacd307ef2de7f2c71e6d23efd9c1756dde44168241207581f9",
+        "references/animate/SKILL.md": "ed1e7bf7433aa59516eeca9bd76f55fd2feb8ff9c40fcb04ee679a135ba571a6",
+        "references/animation-performance/LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+        "references/animation-performance/SKILL.md": "fddda1077634eed8b4e1fdcfd52d47ae5f5d095d0d2610d65943a32a4eb1d099",
+        "references/find-animation-opportunities/LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+        "references/find-animation-opportunities/SKILL.md": "57ddad0d9e50785571717619d3f1757219bdd70c972492f400e84c9736c869e4",
+        "references/improve-animations/AUDIT.md": "90312d201cd8ce7dc8add4147570cd47cdb6c901e9980951d9f7b4851b738524",
+        "references/improve-animations/LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+        "references/improve-animations/PLAN-TEMPLATE.md": "e25250c49937e183cca5bc42a057d9f5407a0cacd30d0aad1a4b6d59d7b2a844",
+        "references/improve-animations/SKILL.md": "08167a984f84fcadc798ae4e140f1042dafd3bd93669288292643582ea4af948",
+        "references/review-animations/LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+        "references/review-animations/SKILL.md": "2528efb498ee4740a33039c2101b5aa2b800deeb969bf87c28fb20daac062b1a",
+        "references/review-animations/STANDARDS.md": "2d2c28e9fe98dd55a879bafa1684827c812eb31f6b63fe578141d3978ddc664e"
+      },
+      "notes": "umbrella merging emilkowalski's 5 animation skills as references",
+      "category": "animation"
+    }
+  ]
+}

@@ -1,7 +1,71 @@
 # skillshelf
 
-Portable, properly-licensed skills for Claude Code, Codex and other agents: one source,
-install the set you need.
+A portable pack of agent skills you can install into Claude Code, Codex, and other
+skill-aware agents from one source. Every skill is either original here or a pinned,
+properly-licensed copy of an upstream skill, with its provenance recorded.
 
-Setup is landing via pull request. See the `initial-skills` branch for the skills, the
-install tooling and the docs.
+A skill is a folder with a `SKILL.md` (a short description of what it does and when to
+use it) plus any helper files. A skill-aware agent reads the description and decides on
+its own when a skill is worth using, so you get the behaviour without having to remember
+to ask for it.
+
+## Why this exists
+
+Good skills are scattered across many repos, each with its own layout, and most agents
+expect skills installed into their own directory in their own way. This repo keeps one
+clean copy of each skill, records where it came from and under what licence, and installs
+the same set into whichever agent you use.
+
+## Install
+
+```sh
+python3 scripts/install.py --agent claude --profile lean
+python3 scripts/install.py --agent codex  --profile lean
+```
+
+`--agent` picks the target (`claude`, `codex`, or `all`). `--profile` picks a named set
+(see `manifests/profiles.json`): `lean`, `frontend`, `dotnet`, `research`, `security`,
+`productivity`, or `all`. Install links the selected skills into the agent's skills
+directory and writes any per-agent adapter.
+
+## The catalog
+
+The shipped skills and where each comes from are in `manifests/skills.json`, and every
+upstream licence is listed in `THIRD_PARTY.md`. The README catalog table is generated
+from the manifest; run `python3 scripts/skills.py list` to print it.
+
+## Three things you can do
+
+- **Create your own skill.** `python3 scripts/new-skill.py my-skill` scaffolds a skill
+  from `templates/skill-template/`. See `docs/authoring.md` for how to write a
+  description that actually triggers.
+- **Import a skill from GitHub into your copy.** `python3 scripts/skills.py add
+  <repo> <path> --ref <commit> --licence <spdx>` copies it in, keeps its LICENSE, and
+  records its provenance for you.
+- **Contribute a skill back here.** See `CONTRIBUTING.md`. Contributions must be generic
+  (no one organisation's internals) and carry a redistributable licence.
+
+Using this repo as a base you extend privately is the common case: your project-specific
+skills belong in your own fork, not in a pull request here.
+
+## Keeping copies current
+
+Copies are pinned to a commit, not auto-updated, so a redistributed skill can't change
+its licence or behaviour behind your back. To see what has moved upstream and to adopt
+an update deliberately:
+
+```sh
+python3 scripts/skills.py check-updates     # read-only, reports pins that are behind
+python3 scripts/skills.py update <skill>    # fetch, diff, re-check licence, re-pin
+python3 scripts/skills.py validate          # files match their recorded hashes
+```
+
+## Setting up your own workspace
+
+Whether you have one repo or many, `docs/workspace-setup.md` shows where skills go and
+when a shared "hub" repo beats installing per project.
+
+## Licence
+
+This repo's own content is MIT (see `LICENSE`). Each bundled third-party skill keeps its
+upstream licence in its folder and is attributed in `THIRD_PARTY.md`.
