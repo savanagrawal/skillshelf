@@ -4,8 +4,8 @@
 
 [![CI](https://github.com/savanagrawal/skillshelf/actions/workflows/ci.yml/badge.svg)](https://github.com/savanagrawal/skillshelf/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
-![Python](https://img.shields.io/badge/python-3.12%2B-blue)
-![Skills](https://img.shields.io/badge/skills-27-8A2BE2)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![Skills](https://img.shields.io/badge/skills-26-8A2BE2)
 ![Agents](https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex-informational)
 
 ```sh
@@ -83,7 +83,7 @@ Scope matters: `--scope user` (default) installs into your home directory so eve
 
 | | Large "awesome" packs | skillshelf |
 | --- | --- | --- |
-| Catalogue | hundreds of skills | ~27, sharp and deduplicated |
+| Catalogue | hundreds of skills | ~26 distinct, sharp and deduplicated |
 | Selection at scale | description-matching only | router + profiles + overlap lint |
 | Combining skills | none | `skill-router` plans multi-skill tasks |
 | Provenance | often copy-paste | pinned commits, per-file hashes, licences |
@@ -91,7 +91,7 @@ Scope matters: `--scope user` (default) installs into your home directory so eve
 
 ## Features
 
-- **27 curated skills** across engineering, .NET, design, design systems, research, security, SEO, productivity and animation.
+- **26 curated skills** across engineering, .NET, design, design systems, research, security, SEO, productivity and animation (the manifest lists 27 entries: one is a `grill-me` alias that routes to `grilling`).
 - **A router** that plans and names the skills for any multi-step request, portable to wherever it's installed.
 - **Profiles** (`lean`, `frontend`, `dotnet`, `research`, `security`, `productivity`, `design-system`, `seo`, `all`) so an agent sees a handful, not hundreds.
 - **Provenance tooling**: `validate` checks every file against its recorded hash; `check-updates` reports upstream drift without changing anything; `add`/`update` re-pin deliberately.

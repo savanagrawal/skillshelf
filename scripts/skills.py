@@ -23,6 +23,13 @@ PROFILES = ROOT / "manifests" / "profiles.json"
 
 LICENCE_FILENAMES = ("LICENSE", "LICENSE.md", "LICENSE.txt", "LICENCE", "COPYING")
 
+# Per-agent adapter files, keyed by their path under a skill folder. An adapter
+# present on disk means the skill targets that agent, so the manifest's "agents"
+# list must name it. The reverse does not hold: claude and codex are supported
+# through the portable SKILL.md alone, so an agent may be listed without an
+# adapter of its own.
+ADAPTER_AGENTS = {"agents/openai.yaml": "codex", "agents/gemini.toml": "gemini"}
+
 
 def load_manifest() -> dict:
     return json.loads(MANIFEST.read_text())
@@ -150,6 +157,14 @@ def cmd_validate(_: argparse.Namespace) -> int:
                 errors.append(f"{name}: recorded file missing: {rel}")
             elif actual[rel] != h:
                 errors.append(f"{name}: file changed since pinned: {rel}")
+        for rel in actual:
+            if rel not in recorded:
+                errors.append(f"{name}: unrecorded file on disk: {rel}")
+
+        agents = s.get("agents") or []
+        for adapter, agent in ADAPTER_AGENTS.items():
+            if adapter in actual and agent not in agents:
+                errors.append(f"{name}: has {adapter} but agents is missing '{agent}'")
 
     profiles = json.loads(PROFILES.read_text())
     for pname, members in profiles["profiles"].items():
