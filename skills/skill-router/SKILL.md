@@ -47,10 +47,11 @@ accessibility and security.
 
 1. **Name the phases present.** Which of understand, plan, produce, review does this
    request actually contain? Ignore the ones it does not.
-2. **For each phase, gather candidates.** Run `python3 scripts/skills.py route` to print the
-   routing table grouped by phase, with each skill's intent, when-not line, conflicts and
-   overlay flag. If you cannot run scripts, read the `phase`, `intent`, `when_not` and
-   `conflicts_with` fields in `manifests/skills.json`.
+2. **For each phase, gather candidates.** Read `references/routing-table.md` next to this
+   file. It lists every skill by phase with its intent, when-not line, conflicts and overlay
+   flag, and it ships with the skill, so it works wherever the skill is installed. (In the
+   skillshelf clone, `python3 scripts/skills.py route` prints the same table live from the
+   manifest, and `route --write` refreshes the bundled copy after a manifest change.)
 3. **Pick one skill per lens.** Two skills with the same intent that list each other in
    `conflicts_with` compete for the same job. Never run both. Choose with their when-not
    lines and the specifics of the request: a mobile app picks mobile-native over the
@@ -62,11 +63,15 @@ accessibility and security.
 5. **Order by phase and state it.** Produce the skill plan below, then load and follow each
    skill in that order. Plan before produce, review after.
 
-## The skill plan
+## The skill plan (always show it)
 
-Before starting work, write a short block like this, then act on it:
+Open with this block before starting work, and show it in your reply, even when the request
+is to "make a plan". The point is that the person can see which skills shaped the work, the
+way a reply that names its skills does. Lead with a one-line `Skills:` summary, then the
+phases:
 
 ```
+Skills: <the skills you used, comma-separated, overlays included>
 Skill plan for: <one line restating the task>
 - understand: <skill or "none"> - <why, one line>
 - plan:       <skill or "none"> - <why>
@@ -75,8 +80,9 @@ Skill plan for: <one line restating the task>
 Skipped: <any lens that could have fired but does not, and why>
 ```
 
-Keep it to the phases that apply. If only one phase fires and one skill wins, this is a
-single line, not a ceremony.
+List only the phases that apply. If one skill wins and one phase fires, the block is just the
+`Skills:` line plus that phase, but still show it, so the choice stays visible. If, once you
+start, you reach for a skill the plan did not name, add it to the `Skills:` line.
 
 ## Resolving overlap
 
@@ -101,6 +107,7 @@ unnamed subagent inherits the session model.
 **"Build a fast ASP.NET endpoint with tests, then review it."**
 
 ```
+Skills: codebase-design, dotnet-webapi, tdd, ponytail, optimizing-ef-core-queries, web-security-review
 Skill plan for: a tested, performant ASP.NET endpoint, then a review
 - plan:    codebase-design - shape the module before writing (skip if trivial)
 - produce: dotnet-webapi + tdd, ponytail overlay - endpoint, test-first, minimal diff
@@ -111,6 +118,7 @@ Skipped: create-datadriven-aspnetcore - no data-bound UI in this request
 **"Write an SEO landing page and make sure it looks good."**
 
 ```
+Skills: claude-seo, ui-ux-pro-max, web-design-guidelines
 Skill plan for: an SEO landing page that reads and looks right
 - produce: claude-seo (copy + metadata) + ui-ux-pro-max (layout)
 - review:  web-design-guidelines - accessibility and interface checks
@@ -119,7 +127,7 @@ Skipped: apple-design, mobile-native - no Apple or mobile-native brief
 
 **"Summarise this paper."**
 
-Single phase, single skill: use paper-notes. No plan needed, no router.
+Single phase, single skill. The block is one line: `Skills: paper-notes`. No phases to route.
 
 ## When to skip this skill
 

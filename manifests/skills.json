@@ -959,7 +959,8 @@
       "verified": true,
       "snapshot_sha256": null,
       "files": {
-        "SKILL.md": "b32ebad8a79ab093f7f968a28cafd5526ae56b3ac510ae5b686ed512c2afad6b"
+        "SKILL.md": "3838c4424b71014680f82dbdcdbbf6f809033559e9c50ff20961a74e70dfc690",
+        "references/routing-table.md": "e99d6c6634405078806b8ebbac447fe57dd407ff27ecc02578f6a8c10499c1dc"
       },
       "notes": "original work: picks and sequences skills across phases from the routing fields in this manifest",
       "category": "meta",
