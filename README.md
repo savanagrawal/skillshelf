@@ -1,6 +1,6 @@
 # skillshelf
 
-**One curated, portable pack of agent skills, with a router that picks and sequences them for you.** Install it into Claude Code, Codex and other skill-aware agents from a single source.
+**A curated shelf of agent skills: mostly pinned, fully attributed copies of excellent open-source skills, plus a router that picks and sequences them for you and a couple of originals.** Install it into Claude Code, Codex and other skill-aware agents from one source.
 
 [![CI](https://github.com/savanagrawal/skillshelf/actions/workflows/ci.yml/badge.svg)](https://github.com/savanagrawal/skillshelf/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
@@ -18,7 +18,7 @@ python3 scripts/install.py --setup      # detect your agents, install a lean set
 
 A skill is a folder with a `SKILL.md` (a short description of what it does and when to use it) plus any helper files. A skill-aware agent reads the description and decides on its own when the skill is worth using, so you get the behaviour without having to remember to ask for it.
 
-skillshelf is a small, hand-picked set of those skills, each either original here or a pinned, properly-licensed copy of an upstream skill, plus one skill the others don't have: a **router** that reads a request, works out which skills apply, resolves overlaps, and names them before any work starts.
+skillshelf is a small, hand-picked set of those skills. **Most are pinned, properly-licensed copies of excellent upstream skills**, each freshly fetched from its source repo and credited in [`THIRD_PARTY.md`](THIRD_PARTY.md); a couple are original here. What ties them together is one skill the big packs don't have: a **router** that reads a request, works out which skills apply, resolves overlaps, and names them before any work starts.
 
 ## The problem it solves
 
