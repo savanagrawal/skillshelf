@@ -1,0 +1,6 @@
+[tool.pytest.ini_options]
+# Run only this repo's own tests. Vendored skills under skills/ carry their
+# upstream test suites, which assume the upstream layout and reference files we
+# do not vendor; collecting them here just breaks on import. The manifest check
+# (scripts/skills.py validate) is what guards vendored content.
+testpaths = ["tests"]
