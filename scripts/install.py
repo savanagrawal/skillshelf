@@ -155,6 +155,8 @@ def main() -> int:
     p.add_argument("--agent", choices=["claude", "codex", "all"],
                    help="target agent; detected automatically with --setup")
     p.add_argument("--profile", default="lean")
+    p.add_argument("--skill", action="append", metavar="NAME",
+                   help="install just this skill (repeatable); overrides --profile")
     p.add_argument("--scope", choices=["user", "project"], default="user")
     p.add_argument("--target", help="project path, required for --scope project")
     p.add_argument("--copy", action="store_true", help="copy instead of link")
@@ -203,16 +205,18 @@ def main() -> int:
         print("note: the reply rule manages CLAUDE.md (the claude agent); for codex, add the "
               "line to AGENTS.md yourself.")
 
-    names = resolve_skills(args.profile)
+    names = args.skill if args.skill else resolve_skills(args.profile)
+    label = ("skill" + ("s" if len(names) > 1 else "") + ": " + ", ".join(names)) \
+        if args.skill else f"profile: {args.profile}"
 
     for agent in agents:
         dest_root = target_dir(agent, scope, project)
         if args.remove:
-            print(f"\n{agent}: {dest_root}  (remove profile: {args.profile}, {len(names)} skills)")
+            print(f"\n{agent}: {dest_root}  (remove {label}, {len(names)} skills)")
             for n in names:
                 print(f"  would remove {n}" if args.dry_run else "  " + remove_one(n, dest_root, args.force))
             continue
-        print(f"\n{agent}: {dest_root}  (profile: {args.profile}, {len(names)} skills)")
+        print(f"\n{agent}: {dest_root}  ({label}, {len(names)} skills)")
         if args.dry_run:
             for n in names:
                 print(f"  would install {n}")
