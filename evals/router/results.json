@@ -1,0 +1,25 @@
+{
+  "note": "One recorded run. Each arm's picks came from an agent given only that arm's context (baseline: the skill catalogue; with_router: the routing table + method). Regenerate per evals/router/README.md when skills or the method change.",
+  "cases": {
+    "endpoint-tested-secure": {
+      "baseline": ["dotnet-webapi", "optimizing-ef-core-queries", "tdd", "web-security-review"],
+      "with_router": ["dotnet-webapi", "tdd", "ponytail", "optimizing-ef-core-queries", "web-security-review"]
+    },
+    "mobile-settings-native": {
+      "baseline": ["mobile-native", "animations", "apple-design"],
+      "with_router": ["mobile-native", "animations"]
+    },
+    "paper-then-reproduce": {
+      "baseline": ["paper-notes", "experiment-ledger"],
+      "with_router": ["paper-notes", "experiment-ledger"]
+    },
+    "design-system-drift": {
+      "baseline": ["token-audit", "drift-detection"],
+      "with_router": ["token-audit", "drift-detection"]
+    },
+    "plan-then-lean-refactor": {
+      "baseline": ["codebase-design", "ponytail"],
+      "with_router": ["codebase-design", "ponytail"]
+    }
+  }
+}

@@ -333,13 +333,18 @@ def cmd_add(args: argparse.Namespace) -> int:
             "name": name, "status": "ship", "owner_type": "third_party",
             "upstream_repository": args.repo, "upstream_path": args.path,
             "upstream_ref": sha, "licence": args.licence, "licence_holder": args.holder,
-            "agents": ["claude", "codex"], "verified": True,
+            "agents": ["claude", "codex"], "verified": False,
+            "category": args.category, "phase": args.phase, "intent": args.intent or name,
+            "overlay": False, "when_not": args.when_not or "", "conflicts_with": args.conflicts,
             "snapshot_sha256": None, "files": skill_files(dest), "notes": args.notes or "",
         }
     data["skills"].append(entry)
     save_manifest(data)
-    print(f"added {name} from {args.repo}@{entry['upstream_ref'][:8]} ({args.licence}). "
-          f"Review its files, confirm the LICENSE, then add a row to THIRD_PARTY.md.")
+    print(f"added {name} from {args.repo}@{entry['upstream_ref'][:8]} ({args.licence}), "
+          f"routed to phase {', '.join(args.phase)} as '{entry['intent']}'.")
+    print("It is unverified, so it stays out of the routing table until you review its files, "
+          "confirm the LICENSE, add a row to THIRD_PARTY.md, set \"verified\": true, "
+          "then run: python3 scripts/skills.py route --write")
     print(f"to use it in an agent: python3 scripts/install.py --agent claude --skill {name}")
     return 0
 
@@ -454,6 +459,14 @@ def main() -> int:
     a.add_argument("--holder", help="copyright holder")
     a.add_argument("--name", help="local name (default: the folder name)")
     a.add_argument("--notes", help="manifest note")
+    a.add_argument("--category", default="misc", help="catalog group, e.g. design, engineering")
+    a.add_argument("--phase", nargs="+", default=["produce"], choices=PHASE_ORDER,
+                   metavar="PHASE", help="router phase(s): understand plan produce review")
+    a.add_argument("--intent", help="router intent slug (default: the skill name)")
+    a.add_argument("--conflicts", nargs="*", default=[], metavar="SKILL",
+                   help="skills that do the same job; keep symmetric in the manifest")
+    a.add_argument("--when-not", dest="when_not", default="",
+                   help="one line: when NOT to use this skill")
 
     u = sub.add_parser("update", help="re-fetch a skill and re-pin")
     u.add_argument("name")
