@@ -325,6 +325,7 @@ def cmd_add(args: argparse.Namespace) -> int:
     save_manifest(data)
     print(f"added {name} from {args.repo}@{entry['upstream_ref'][:8]} ({args.licence}). "
           f"Review its files, confirm the LICENSE, then add a row to THIRD_PARTY.md.")
+    print(f"to use it in an agent: python3 scripts/install.py --agent claude --skill {name}")
     return 0
 
 

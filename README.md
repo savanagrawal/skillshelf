@@ -1,122 +1,135 @@
 # skillshelf
 
-A portable pack of agent skills you can install into Claude Code, Codex, and other
-skill-aware agents from one source. Every skill is either original here or a pinned,
-properly-licensed copy of an upstream skill, with its provenance recorded.
+**One curated, portable pack of agent skills, with a router that picks and sequences them for you.** Install it into Claude Code, Codex and other skill-aware agents from a single source.
 
-This is a private repo: a personal (or small-team) pack you install into your own agents.
-The licensing and provenance discipline is kept anyway, so the repo can be opened up later
-without untangling anything.
+[![CI](https://github.com/savanagrawal/skillshelf/actions/workflows/ci.yml/badge.svg)](https://github.com/savanagrawal/skillshelf/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
+![Python](https://img.shields.io/badge/python-3.12%2B-blue)
+![Skills](https://img.shields.io/badge/skills-27-8A2BE2)
+![Agents](https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex-informational)
 
-A skill is a folder with a `SKILL.md` (a short description of what it does and when to
-use it) plus any helper files. A skill-aware agent reads the description and decides on
-its own when a skill is worth using, so you get the behaviour without having to remember
-to ask for it.
+```sh
+python3 scripts/install.py --setup      # detect your agents, install a lean set, done
+```
 
-## Why this exists
+---
 
-Good skills are scattered across many repos, each with its own layout, and most agents
-expect skills installed into their own directory in their own way. This repo keeps one
-clean copy of each skill, records where it came from and under what licence, and installs
-the same set into whichever agent you use.
+## What it is
+
+A skill is a folder with a `SKILL.md` (a short description of what it does and when to use it) plus any helper files. A skill-aware agent reads the description and decides on its own when the skill is worth using, so you get the behaviour without having to remember to ask for it.
+
+skillshelf is a small, hand-picked set of those skills, each either original here or a pinned, properly-licensed copy of an upstream skill, plus one skill the others don't have: a **router** that reads a request, works out which skills apply, resolves overlaps, and names them before any work starts.
+
+## The problem it solves
+
+The open skill ecosystem optimises for count. Packs ship hundreds of skills, and an agent watching hundreds of them picks worse, not better: selection is description-matching, and at that scale the descriptions blur. There is no layer that decides *which skills to combine* for a task that needs several.
+
+skillshelf takes the opposite bet:
+
+- **Curated, not maximal.** A sharp, deduplicated set beats a big one an agent can't choose from.
+- **Routed.** A request that needs a plan, then code, then a review gets all three skills, in order, chosen on purpose.
+- **Provenance-clean.** Every third-party skill is pinned to a commit with per-file hashes and its licence recorded, so a redistributed skill can't change under you.
+
+## How the router works
+
+For a task with more than one step, or where more than one skill could apply, the `skill-router` skill decomposes the request into phases, picks one skill per job, and states them first.
+
+```mermaid
+flowchart LR
+    Q["your request<br/>(multi-step or multi-skill)"] --> R[["skill-router"]]
+    R --> PL["plan"]
+    R --> PR["produce"]
+    R --> RV["review"]
+    PL --> s1["codebase-design<br/>experiment-ledger"]
+    PR --> s2["dotnet-webapi + tdd<br/>· ponytail overlay"]
+    RV --> s3["optimizing-ef-core-queries<br/>web-security-review"]
+    s1 --> OUT["names the skills it used,<br/>then does the work"]
+    s2 --> OUT
+    s3 --> OUT
+```
+
+### See it work
+
+Ask an agent with skillshelf installed: *"build a fast endpoint to list orders from the DB, with tests, then check it for security."* The router opens with:
+
+```
+Skills: dotnet-webapi, tdd, optimizing-ef-core-queries, ponytail, web-security-review
+Skill plan for: a tested, fast DB-backed endpoint, then a security check
+- produce: dotnet-webapi + tdd, ponytail overlay - endpoint, test-first, minimal diff
+- review:  optimizing-ef-core-queries, then web-security-review - query cost, then exposure
+Skipped: create-datadriven-aspnetcore - no data-bound UI in this request
+```
+
+Then it builds it, naming skills as it goes.
 
 ## Install
 
-One command for a first-time setup: it detects the agents you have, installs the `lean`
-profile at user scope, and adds the per-reply skills line to `CLAUDE.md`.
-
 ```sh
-python3 scripts/install.py --setup            # add --dry-run to preview, --no-reply-rule to skip the CLAUDE.md edit
+python3 scripts/install.py --setup            # detects your agents, installs the lean profile, adds the per-reply skills line
 python3 scripts/install.py --setup --remove   # undo it
 ```
 
-Install is collision-safe: a skill of the same name you already have is kept, not
-overwritten, and only the skills you are missing are added. Pass `--force` to replace your
-own with this pack's version.
-
-For more control, install a chosen profile into a chosen agent:
+`--setup` is collision-safe: a skill of the same name you already have is kept, not overwritten, and only the skills you're missing are added. For more control:
 
 ```sh
-python3 scripts/install.py --agent claude --profile lean
-python3 scripts/install.py --agent codex  --profile lean
+python3 scripts/install.py --agent claude --profile dotnet   # a chosen set
+python3 scripts/install.py --agent claude --skill ponytail   # a single skill
+python3 scripts/install.py --agent claude --list             # what's installed
 ```
 
-`--agent` picks the target (`claude`, `codex`, or `all`). `--profile` picks a named set
-(see `manifests/profiles.json`): `lean`, `frontend`, `dotnet`, `research`, `security`,
-`productivity`, or `all`. Install links the selected skills into the agent's skills
-directory and writes any per-agent adapter. `--scope user` (the default) installs into your
-home directory so every repo gets the skills with nothing added to any project; `--scope
-project --target <path>` installs into one repo's `.claude/skills`. Add `--copy` for
-standalone copies instead of links, and `--dry-run` to preview.
+Scope matters: `--scope user` (default) installs into your home directory so every repo gets the skills with **nothing added to any project repo**; `--scope project --target <path>` installs into one repo's `.claude/skills` to share with a team.
 
-See and undo what you installed:
+## How it compares
+
+| | Large "awesome" packs | skillshelf |
+| --- | --- | --- |
+| Catalogue | hundreds of skills | ~27, sharp and deduplicated |
+| Selection at scale | description-matching only | router + profiles + overlap lint |
+| Combining skills | none | `skill-router` plans multi-skill tasks |
+| Provenance | often copy-paste | pinned commits, per-file hashes, licences |
+| Context cost | a large always-on set | a small active set, chosen by profile |
+
+## Features
+
+- **27 curated skills** across engineering, .NET, design, design systems, research, security, SEO, productivity and animation.
+- **A router** that plans and names the skills for any multi-step request, portable to wherever it's installed.
+- **Profiles** (`lean`, `frontend`, `dotnet`, `research`, `security`, `productivity`, `design-system`, `seo`, `all`) so an agent sees a handful, not hundreds.
+- **Provenance tooling**: `validate` checks every file against its recorded hash; `check-updates` reports upstream drift without changing anything; `add`/`update` re-pin deliberately.
+- **Collision-safe install** that never overwrites your own skills, with `list`, `remove`, and an optional managed `CLAUDE.md` reply-rule.
+- **Cross-agent**: Claude Code and Codex today, by the portable `SKILL.md` core plus thin per-agent adapters.
+
+## Make your own, or bring more in
 
 ```sh
-python3 scripts/install.py --agent claude --list              # what is installed, links vs copies
-python3 scripts/install.py --agent claude --profile lean --remove   # remove that set
+python3 scripts/new-skill.py my-skill                               # scaffold an original skill
+python3 scripts/skills.py add <owner/repo> <path> --ref <c> --licence MIT   # import one from GitHub, provenance recorded
 ```
 
-`--remove` deletes the links it made; a real folder of the same name (a copy, or a skill you
-wrote) is left alone unless you add `--force`.
-
-Add `--reply-rule` to also manage a one-line rule in `CLAUDE.md` that asks the agent to name
-the skills it used at the top of every reply (handy since a single-skill task does not
-trigger the router). On install it adds a marked block; on `--remove` it strips just that
-block, leaving your own content alone:
-
-```sh
-python3 scripts/install.py --agent claude --profile all --reply-rule          # user ~/.claude/CLAUDE.md
-python3 scripts/install.py --agent claude --profile all --remove --reply-rule # strip it again
-```
-
-## The catalog
-
-The shipped skills and where each comes from are in `manifests/skills.json`, and every
-upstream licence is listed in `THIRD_PARTY.md`. The README catalog table is generated
-from the manifest; run `python3 scripts/skills.py list` to print it.
-
-## Using several skills at once
-
-Plain description-matching picks one skill well, but a request that needs a plan, then
-code, then a review needs several. The `skill-router` skill handles that: it decomposes the
-request, picks one skill per job from the manifest's routing fields, and orders them before
-work starts. `python3 scripts/skills.py route` prints the routing table it reads.
-See `docs/routing.md`.
-
-## Three things you can do
-
-- **Create your own skill.** `python3 scripts/new-skill.py my-skill` scaffolds a skill
-  from `templates/skill-template/`. See `docs/authoring.md` for how to write a
-  description that actually triggers.
-- **Import a skill from GitHub into your copy.** `python3 scripts/skills.py add
-  <repo> <path> --ref <commit> --licence <spdx>` copies it in, keeps its LICENSE, and
-  records its provenance for you.
-- **Keep it shareable.** If you ever open this repo up, `CONTRIBUTING.md` has the rules a
-  skill must meet to ship (generic, redistributable licence, self-contained). Following them
-  now means nothing has to be reworked later.
-
-Extending this pack for your own work is the main use: project-specific skills (anything
-tied to one company's repos, tools or domain) go in a private branch or your own copy, kept
-out of anything you might publish.
+Both print the one-liner to link the new skill into your agent. See [`docs/authoring.md`](docs/authoring.md) for writing a description that actually triggers, and [`CONTRIBUTING.md`](CONTRIBUTING.md) for the bar a skill must clear to ship.
 
 ## Keeping copies current
 
-Copies are pinned to a commit, not auto-updated, so a redistributed skill can't change
-its licence or behaviour behind your back. To see what has moved upstream and to adopt
-an update deliberately:
+Copies are pinned to a commit, not auto-updated, so a redistributed skill can't change its licence or behaviour behind your back.
 
 ```sh
-python3 scripts/skills.py check-updates     # read-only, reports pins that are behind
-python3 scripts/skills.py update <skill>    # fetch, diff, re-check licence, re-pin
-python3 scripts/skills.py validate          # files match their recorded hashes
+python3 scripts/skills.py check-updates   # read-only: what has moved upstream
+python3 scripts/skills.py update <skill>  # fetch, diff, re-check licence, re-pin
+python3 scripts/skills.py validate        # every file matches its recorded hash
 ```
 
-## Setting up your own workspace
+## Docs
 
-Whether you have one repo or many, `docs/workspace-setup.md` shows where skills go and
-when a shared "hub" repo beats installing per project.
+- [`docs/routing.md`](docs/routing.md) - the router: phases, lenses, and the routing fields.
+- [`docs/choosing-skills.md`](docs/choosing-skills.md) - how an agent selects, and how that scales.
+- [`docs/model-routing.md`](docs/model-routing.md) - cheap work on a cheap model.
+- [`docs/recommended-config.md`](docs/recommended-config.md) - optional `CLAUDE.md` and settings snippets to copy.
+- [`docs/workspace-setup.md`](docs/workspace-setup.md) - one repo or many, where skills go.
+- [`THIRD_PARTY.md`](THIRD_PARTY.md) - every upstream and its licence.
+
+## Credits
+
+skillshelf stands on skills from [Emil Kowalski](https://github.com/emilkowalski/skills), [Matt Pocock](https://github.com/mattpocock/skills), the [.NET team](https://github.com/dotnet/skills), [Murphy Trueman](https://github.com/murphytrueman/design-system-ops), [Dietrich Gebert](https://github.com/DietrichGebert/ponytail) and [others](THIRD_PARTY.md). Each keeps its upstream licence; full attribution in [`THIRD_PARTY.md`](THIRD_PARTY.md).
 
 ## Licence
 
-This repo's own content is MIT (see `LICENSE`). Each bundled third-party skill keeps its
-upstream licence in its folder and is attributed in `THIRD_PARTY.md`.
+This repo's own content is MIT (see [`LICENSE`](LICENSE)). Each bundled third-party skill keeps its upstream licence in its folder and is attributed in [`THIRD_PARTY.md`](THIRD_PARTY.md).

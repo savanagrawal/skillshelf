@@ -63,6 +63,8 @@ def main() -> int:
     print(f"created skills/{name}/ and added it to the manifest.")
     print(f"next: write {skill_md.relative_to(ROOT)} (the description is the trigger; "
           f"see docs/authoring.md), then run scripts/skills.py validate.")
+    print(f"to use it in an agent once written: "
+          f"python3 scripts/install.py --agent claude --skill {name}")
     return 0
 
 

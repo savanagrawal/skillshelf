@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 scripts/skills.py validate:*)",
+      "Bash(python3 scripts/skills.py list:*)",
+      "Bash(python3 scripts/skills.py lint:*)",
+      "Bash(python3 scripts/skills.py check-updates:*)",
+      "Bash(python3 scripts/skills.py route)",
+      "Bash(python3 tests/test_manifest.py)",
+      "Bash(python3 tests/test_install.py)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ]
+  }
+}
