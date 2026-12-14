@@ -64,6 +64,28 @@ def test_install_is_collision_safe():
         assert inst.install_one("ponytail", dest, copy=False) == "linked ponytail"
 
 
+def test_dry_run_preview_matches_real_decision():
+    """--dry-run must report what install_one would actually do, not a blind 'would install'.
+    The whole point of the preview is to show the collision-safe skip before touching disk."""
+    with tempfile.TemporaryDirectory() as tmp:
+        dest = Path(tmp)
+
+        # Nothing there yet: preview says it would link, and does not create anything.
+        assert inst.install_one("ponytail", dest, copy=False, dry_run=True) == "would link ponytail"
+        assert not (dest / "ponytail").exists()
+
+        # A real folder of the user's: preview must say skip, same as the real run.
+        mine = dest / "ponytail"
+        mine.mkdir()
+        assert "skip" in inst.install_one("ponytail", dest, copy=False, dry_run=True)
+
+        # Our own link: preview says refresh, and leaves the link in place.
+        inst.remove_one("ponytail", dest, force=True)
+        inst.install_one("ponytail", dest, copy=False)
+        assert inst.install_one("ponytail", dest, copy=False, dry_run=True) == "would refresh ponytail"
+        assert (dest / "ponytail").is_symlink()
+
+
 def test_reply_rule_add_idempotent_and_remove_preserves_user_content():
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "CLAUDE.md"

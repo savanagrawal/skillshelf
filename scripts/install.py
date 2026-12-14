@@ -36,15 +36,21 @@ def resolve_skills(profile: str) -> list[str]:
     return profiles[profile]
 
 
-def install_one(name: str, dest_root: Path, copy: bool, force: bool = False) -> str:
+def install_one(name: str, dest_root: Path, copy: bool, force: bool = False,
+                dry_run: bool = False) -> str:
     src = SKILLS_DIR / name
     if not src.is_dir():
         return f"skip {name}: not published yet (run skills.py to verify and add it)"
     dest = dest_root / name
+    verb = "copy" if copy else "link"
     if dest.exists() or dest.is_symlink():
         if is_ours(dest):
+            if dry_run:
+                return f"would refresh {name}"
             dest.unlink()  # our own earlier link: refresh it
         elif force:
+            if dry_run:
+                return f"would replace {name} (--force)"
             if dest.is_symlink() or dest.is_file():
                 dest.unlink()
             else:
@@ -52,6 +58,8 @@ def install_one(name: str, dest_root: Path, copy: bool, force: bool = False) -> 
         else:
             # A skill of this name you already have. Keep it; don't overwrite silently.
             return f"skip {name}: already present and not ours (use --force to replace)"
+    if dry_run:
+        return f"would {verb} {name}"
     if copy:
         shutil.copytree(src, dest)
         return f"copied {name}"
@@ -219,7 +227,7 @@ def main() -> int:
         print(f"\n{agent}: {dest_root}  ({label}, {len(names)} skills)")
         if args.dry_run:
             for n in names:
-                print(f"  would install {n}")
+                print("  " + install_one(n, dest_root, args.copy, args.force, dry_run=True))
             continue
         dest_root.mkdir(parents=True, exist_ok=True)
         for n in names:
