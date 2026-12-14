@@ -2,9 +2,13 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import skills as skills_cli  # noqa: E402
+
 MANIFEST = json.loads((ROOT / "manifests" / "skills.json").read_text())
 PROFILES = json.loads((ROOT / "manifests" / "profiles.json").read_text())
 
@@ -57,6 +61,16 @@ def test_conflicts_reference_known_skills():
         for c in s.get("conflicts_with", []):
             assert c in SKILL_NAMES, f"{s['name']}: conflicts_with unknown skill '{c}'"
             assert c != s["name"], f"{s['name']}: cannot conflict with itself"
+
+
+def test_routing_table_matches_manifest():
+    # The bundled table ships with skill-router so it works outside this clone; guard against
+    # it drifting from the routing fields. Fix a failure with: python3 scripts/skills.py route --write
+    table = ROOT / "skills" / "skill-router" / "references" / "routing-table.md"
+    assert table.is_file(), "skill-router routing-table.md missing; run: python3 scripts/skills.py route --write"
+    expected = skills_cli.render_routing_table(skills_cli.load_manifest())
+    assert table.read_text() == expected, (
+        "routing-table.md is stale; run: python3 scripts/skills.py route --write")
 
 
 def test_conflicts_are_symmetric():

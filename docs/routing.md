@@ -46,6 +46,11 @@ This is the single source of truth. Add a skill with these fields and the router
 there is no separate graph to maintain. `python3 scripts/skills.py route` prints the table
 grouped by phase, with conflicts and overlays flagged, so the reasoning is reproducible.
 
+The `skill-router` skill ships a generated `references/routing-table.md` built from these
+fields, so it still works when the skill is installed on its own, away from this clone.
+`skills.py route --write` refreshes that file, and a test fails if it drifts from the
+manifest, so the bundled copy stays honest.
+
 ## Why not a classifier
 
 The model is the router. A keyword or embedding matcher would be more code and a worse
@@ -59,6 +64,23 @@ worded very differently yet do the same job: the UI-design skills share almost n
 the lint reports nothing, yet for a generic "design this page" they all compete.
 `conflicts_with` records that semantic overlap by hand, which is why both exist: lint for
 accidental wording collisions, `conflicts_with` for real same-job competition.
+
+## Showing which skills ran
+
+The router opens its plan with a `Skills:` line naming what it used, so the person can see
+which skills shaped the work. That covers multi-skill tasks, which is when the router fires.
+
+For a single-skill task the router stays out of the way, so it cannot announce anything. If
+you want *every* reply to name its skills (the way this repo's own `CLAUDE.md` asks Claude
+to), that is a repo-level rule, not something one portable skill can guarantee. Drop this
+line into the target repo's `CLAUDE.md` or `AGENTS.md`:
+
+> Start every reply with one line naming the skills you used, or "Skills: none".
+
+A skill only sees its own turn; a per-reply habit lives in the agent's always-on
+instructions. `install.py --reply-rule` adds that exact line as a marked block in `CLAUDE.md`
+on install and strips it on `--remove`, so you do not have to hand-edit the file. For the
+`codex` agent, add the line to `AGENTS.md` yourself.
 
 ## Model choice
 

@@ -49,8 +49,10 @@ tooling, are not published. They are listed as "install from upstream" pointers 
    how another skill produces, like `ponytail`), `when_not` (one line), and `conflicts_with`
    (skills that do the same job). `conflicts_with` must be symmetric: if you add B to A, add
    A to B. See `docs/routing.md`.
-4. Add it to a profile in `manifests/profiles.json` if it fits one.
-5. `python3 scripts/skills.py validate` and the tests must pass.
+4. Run `python3 scripts/skills.py route --write` to refresh the router's bundled
+   `routing-table.md` from your new fields. A test fails if it is left stale.
+5. Add it to a profile in `manifests/profiles.json` if it fits one.
+6. `python3 scripts/skills.py validate` and the tests must pass.
 
 ## Adding a copy of an upstream skill
 

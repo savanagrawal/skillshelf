@@ -186,16 +186,16 @@ def cmd_list(_: argparse.Namespace) -> int:
 
 
 PHASE_ORDER = ["understand", "plan", "produce", "review"]
+ROUTING_TABLE = SKILLS_DIR / "skill-router" / "references" / "routing-table.md"
 
 
-def cmd_route(_: argparse.Namespace) -> int:
-    """Print the routing table grouped by phase, for picking and sequencing skills.
+def render_routing_table(data: dict) -> str:
+    """Render the routing table as markdown, grouped by phase.
 
-    It lists every candidate per phase with its intent, when-not line, overlay flag and
-    conflicts; it does not choose. The agent reads the table, picks one skill per lens,
-    resolves conflicts and sequences them. See the skill-router skill.
+    The skill-router skill ships this text as a bundled file so it works wherever the
+    skill is installed, not only inside this clone. One renderer feeds both the file and
+    `route`'s stdout, so they can never disagree.
     """
-    data = load_manifest()
     by_phase: dict[str, list[dict]] = {ph: [] for ph in PHASE_ORDER}
     for s in data["skills"]:
         if s["name"] == "skill-router" or not s.get("verified"):
@@ -203,21 +203,53 @@ def cmd_route(_: argparse.Namespace) -> int:
         for ph in s.get("phase", []):
             by_phase.setdefault(ph, []).append(s)
 
+    lines = [
+        "# Routing table",
+        "",
+        "Generated from `manifests/skills.json` by `python3 scripts/skills.py route --write`.",
+        "Do not edit by hand: change the routing fields in the manifest and regenerate.",
+        "",
+        'Pick one skill per lens. Skills that list each other under "conflicts" do the same',
+        "job, so choose one. Order by phase: plan, produce, then review.",
+    ]
     for ph in PHASE_ORDER:
         items = by_phase.get(ph, [])
         if not items:
             continue
-        print(f"\n== {ph} ==")
+        lines.append("")
+        lines.append(f"## {ph}")
         for s in sorted(items, key=lambda s: (s.get("intent", ""), s["name"])):
             overlay = " [overlay]" if s.get("overlay") else ""
-            print(f"  {s['name']} ({s.get('intent', '')}){overlay}")
+            bits = []
             if s.get("when_not"):
-                print(f"      not when: {s['when_not']}")
+                bits.append(f"not when: {s['when_not']}")
             if s.get("conflicts_with"):
-                print(f"      conflicts: {', '.join(s['conflicts_with'])}")
+                bits.append(f"conflicts: {', '.join(s['conflicts_with'])}")
+            suffix = (" - " + " | ".join(bits)) if bits else ""
+            lines.append(f"- **{s['name']}** ({s.get('intent', '')}){overlay}{suffix}")
+    return "\n".join(lines) + "\n"
 
-    print("\nPick one skill per lens; skills that list each other under conflicts do the "
-          "same job, so choose one. Order by phase: plan, produce, then review.")
+
+def cmd_route(args: argparse.Namespace) -> int:
+    """Print the routing table, or with --write refresh the skill's bundled copy.
+
+    The table lists every candidate per phase with its intent, when-not line, overlay flag
+    and conflicts; it does not choose. The agent reads it, picks one skill per lens,
+    resolves conflicts and sequences them. See the skill-router skill.
+    """
+    data = load_manifest()
+    text = render_routing_table(data)
+    if getattr(args, "write", False):
+        ROUTING_TABLE.parent.mkdir(parents=True, exist_ok=True)
+        ROUTING_TABLE.write_text(text)
+        # Re-pin skill-router: the bundled table is one of its files, so its hash moved.
+        router = find_skill(data, "skill-router")
+        if router is not None:
+            router["files"] = skill_files(SKILLS_DIR / "skill-router")
+            save_manifest(data)
+        print(f"wrote {ROUTING_TABLE.relative_to(ROOT)} and re-pinned skill-router.")
+        return 0
+    print(text)
     return 0
 
 
@@ -390,7 +422,9 @@ def main() -> int:
     sub.add_parser("list", help="print the catalog from the manifest")
     sub.add_parser("check-updates", help="report pins behind upstream (read-only)")
 
-    sub.add_parser("route", help="print the routing table (phases x skills) for picking skills")
+    rt = sub.add_parser("route", help="print the routing table (phases x skills) for picking skills")
+    rt.add_argument("--write", action="store_true",
+                    help="refresh the skill-router bundled routing-table.md and re-pin it")
 
     ln = sub.add_parser("lint", help="flag skills whose descriptions overlap")
     ln.add_argument("--threshold", type=float, default=0.35, help="Jaccard overlap to flag")
