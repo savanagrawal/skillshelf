@@ -26,7 +26,19 @@
         "SKILL.md": "6be1c6ff92c14e4d254c31ef92ef135b6f2c57552b463779ef4136fbdb2f07b8"
       },
       "notes": "vendored from origin at the pinned commit",
-      "category": "design"
+      "category": "design",
+      "phase": [
+        "produce"
+      ],
+      "intent": "ui-design",
+      "overlay": false,
+      "when_not": "backend or non-visual code; generic design with no Apple/HIG aesthetic asked for",
+      "conflicts_with": [
+        "mobile-native",
+        "prototype",
+        "ui-ux-pro-max",
+        "emil-design-eng"
+      ]
     },
     {
       "name": "break-ui",
@@ -49,7 +61,14 @@
         "SKILL.md": "31f8e9444a89707380edb4969a476bfc55801cd18f72c5b0870912a68f8d2387"
       },
       "notes": "vendored from origin at the pinned commit",
-      "category": "design"
+      "category": "design",
+      "phase": [
+        "review"
+      ],
+      "intent": "ui-stress-test",
+      "overlay": false,
+      "when_not": "visual taste or accessibility review (use web-design-guidelines); producing UI",
+      "conflicts_with": []
     },
     {
       "name": "emil-design-eng",
@@ -71,7 +90,20 @@
         "SKILL.md": "890c640904144ceb5ebc6cd6ba82453fb2f35f9df2b3dec14930c42a2f11e4d7"
       },
       "notes": "vendored from origin at the pinned commit",
-      "category": "design"
+      "category": "design",
+      "phase": [
+        "produce",
+        "review"
+      ],
+      "intent": "ui-design",
+      "overlay": false,
+      "when_not": "backend logic; when a full design-system catalogue is needed (use ui-ux-pro-max)",
+      "conflicts_with": [
+        "apple-design",
+        "mobile-native",
+        "prototype",
+        "ui-ux-pro-max"
+      ]
     },
     {
       "name": "mobile-native",
@@ -93,7 +125,19 @@
         "SKILL.md": "a0dd9059ed4a18a3c0cb4f18eb09d0008d184aa30329e4dc7ef17312e04ee860"
       },
       "notes": "vendored from origin at the pinned commit",
-      "category": "design"
+      "category": "design",
+      "phase": [
+        "produce"
+      ],
+      "intent": "ui-design",
+      "overlay": false,
+      "when_not": "web or desktop UI; backend code",
+      "conflicts_with": [
+        "apple-design",
+        "prototype",
+        "ui-ux-pro-max",
+        "emil-design-eng"
+      ]
     },
     {
       "name": "prototype",
@@ -116,7 +160,19 @@
         "SKILL.md": "41921710d169e7b25d75afe62a8b7a6d5f74e5715ced165da040e53f778ab4ec"
       },
       "notes": "vendored from origin at the pinned commit",
-      "category": "design"
+      "category": "design",
+      "phase": [
+        "produce"
+      ],
+      "intent": "ui-design",
+      "overlay": false,
+      "when_not": "production-grade UI or backend code",
+      "conflicts_with": [
+        "apple-design",
+        "mobile-native",
+        "ui-ux-pro-max",
+        "emil-design-eng"
+      ]
     },
     {
       "name": "grill-me",
@@ -139,7 +195,17 @@
         "agents/openai.yaml": "c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b"
       },
       "notes": "stub that calls grilling",
-      "category": "productivity"
+      "category": "productivity",
+      "phase": [
+        "plan",
+        "review"
+      ],
+      "intent": "stress-thinking",
+      "overlay": false,
+      "when_not": "actually writing the plan or code; use grilling directly",
+      "conflicts_with": [
+        "grilling"
+      ]
     },
     {
       "name": "grilling",
@@ -162,7 +228,17 @@
         "agents/openai.yaml": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
       },
       "notes": "",
-      "category": "productivity"
+      "category": "productivity",
+      "phase": [
+        "plan",
+        "review"
+      ],
+      "intent": "stress-thinking",
+      "overlay": false,
+      "when_not": "the user wants help building their idea, not challenging it",
+      "conflicts_with": [
+        "grill-me"
+      ]
     },
     {
       "name": "tdd",
@@ -187,7 +263,14 @@
         "tests.md": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
       },
       "notes": "",
-      "category": "engineering"
+      "category": "engineering",
+      "phase": [
+        "produce"
+      ],
+      "intent": "code-tdd",
+      "overlay": false,
+      "when_not": "throwaway scripts or exploratory spikes where tests add no value",
+      "conflicts_with": []
     },
     {
       "name": "codebase-design",
@@ -212,7 +295,14 @@
         "agents/openai.yaml": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f"
       },
       "notes": "",
-      "category": "engineering"
+      "category": "engineering",
+      "phase": [
+        "plan"
+      ],
+      "intent": "code-design",
+      "overlay": false,
+      "when_not": "a one-line change or a trivial module",
+      "conflicts_with": []
     },
     {
       "name": "diagnosing-bugs",
@@ -236,7 +326,15 @@
         "scripts/hitl-loop.template.sh": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503"
       },
       "notes": "",
-      "category": "engineering"
+      "category": "engineering",
+      "phase": [
+        "understand",
+        "produce"
+      ],
+      "intent": "debug",
+      "overlay": false,
+      "when_not": "building a new feature with no bug to chase",
+      "conflicts_with": []
     },
     {
       "name": "dotnet-webapi",
@@ -258,7 +356,14 @@
         "SKILL.md": "70e10d74aa367ee63060b64edc397c5998c03da0fbdaf120f5aa8c94d373b77d"
       },
       "notes": "",
-      "category": "dotnet"
+      "category": "dotnet",
+      "phase": [
+        "produce"
+      ],
+      "intent": "code-dotnet",
+      "overlay": false,
+      "when_not": "non-.NET stacks; EF query tuning (use optimizing-ef-core-queries)",
+      "conflicts_with": []
     },
     {
       "name": "create-datadriven-aspnetcore",
@@ -280,7 +385,14 @@
         "SKILL.md": "b90587c30ae832293bd25abeeb9f2df1a25dc28bbae0908e3d722086a2c7cf6a"
       },
       "notes": "",
-      "category": "dotnet"
+      "category": "dotnet",
+      "phase": [
+        "produce"
+      ],
+      "intent": "code-dotnet",
+      "overlay": false,
+      "when_not": "non-.NET stacks; APIs with no data-bound UI",
+      "conflicts_with": []
     },
     {
       "name": "optimizing-ef-core-queries",
@@ -302,7 +414,14 @@
         "SKILL.md": "a4c0d87d624f3ac1e291db0e613026815ee3247f5414ece17fd3b45600943ff7"
       },
       "notes": "",
-      "category": "dotnet"
+      "category": "dotnet",
+      "phase": [
+        "review"
+      ],
+      "intent": "code-ef-perf",
+      "overlay": false,
+      "when_not": "non-EF data access; general code style",
+      "conflicts_with": []
     },
     {
       "name": "ponytail",
@@ -324,7 +443,14 @@
         "SKILL.md": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509"
       },
       "notes": "core skill only",
-      "category": "engineering"
+      "category": "engineering",
+      "phase": [
+        "produce"
+      ],
+      "intent": "code",
+      "overlay": true,
+      "when_not": "a task that genuinely needs a large or defensive change; never cut validation or security to be brief",
+      "conflicts_with": []
     },
     {
       "name": "paper-notes",
@@ -348,7 +474,14 @@
         "SKILL.md": "a0bd46e26e4503a1cc78b973556c068f0c9aa8cdb6cde67adbdaa97dc4cdbde1"
       },
       "notes": "upstream skill 'focus', renamed to paper-notes",
-      "category": "research"
+      "category": "research",
+      "phase": [
+        "produce"
+      ],
+      "intent": "research-writing",
+      "overlay": false,
+      "when_not": "writing original prose or code; summarising non-scientific docs",
+      "conflicts_with": []
     },
     {
       "name": "i-have-adhd",
@@ -372,7 +505,15 @@
         "agents/openai.yaml": "2c51291283dcefdca43ca6b0c08172f225c7c26a9783ec444d6bdfa51ca96f8f"
       },
       "notes": "",
-      "category": "productivity"
+      "category": "productivity",
+      "phase": [
+        "understand",
+        "produce"
+      ],
+      "intent": "focus",
+      "overlay": false,
+      "when_not": "the task is already small and clear",
+      "conflicts_with": []
     },
     {
       "name": "experiment-ledger",
@@ -400,7 +541,14 @@
         "scripts/ledger.py": "d4414232765886ba2c8cb78906b6064feeeaad687b1bd2c36d828bf7a0e66f82"
       },
       "notes": "vendored from origin at the pinned commit",
-      "category": "research"
+      "category": "research",
+      "phase": [
+        "plan"
+      ],
+      "intent": "research-tracking",
+      "overlay": false,
+      "when_not": "a one-off script with nothing to compare or reproduce",
+      "conflicts_with": []
     },
     {
       "name": "claude-seo",
@@ -431,7 +579,15 @@
         "references/seo-technical.md": "ac4f78d8a6ca80c41b7a8d7611baa8ae28da47c1ed3bf3b576056235ab34deff"
       },
       "notes": "focused guidance adaptation (references: seo-technical, seo-page, seo-schema, seo-sitemap, seo-images); not the full plugin",
-      "category": "seo"
+      "category": "seo",
+      "phase": [
+        "produce",
+        "review"
+      ],
+      "intent": "seo-writing",
+      "overlay": false,
+      "when_not": "ordinary prose with no search-ranking goal",
+      "conflicts_with": []
     },
     {
       "name": "strix",
@@ -458,7 +614,16 @@
         "upstream/skills/web-app-penetration-testing/SKILL.md": "2e8df0b9233971c496d0c0c7660808fc717c08d4165455a0423229045389608a"
       },
       "notes": "guidance adaptation: scope/run/interpret a Strix pentest; the scanner and model runtime are separate, not bundled",
-      "category": "security"
+      "category": "security",
+      "phase": [
+        "review"
+      ],
+      "intent": "security",
+      "overlay": false,
+      "when_not": "a code-reading security review with no runtime (use web-security-review); the scanner runtime is unavailable",
+      "conflicts_with": [
+        "web-security-review"
+      ]
     },
     {
       "name": "web-design-guidelines",
@@ -482,7 +647,14 @@
         "references/command.md": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234"
       },
       "notes": "vercel origin; LICENSE is web-interface-guidelines MIT; see NOTICE.md",
-      "category": "design"
+      "category": "design",
+      "phase": [
+        "review"
+      ],
+      "intent": "ui-review",
+      "overlay": false,
+      "when_not": "stress-testing with worst-case data (use break-ui); producing UI from scratch",
+      "conflicts_with": []
     },
     {
       "name": "web-security-review",
@@ -507,7 +679,16 @@
         "references/verification.md": "240b8ce5aba9b4f5cb0cab36a54703ae5a13e208b5ef7f7101cbde72a260ff0b"
       },
       "notes": "original work",
-      "category": "security"
+      "category": "security",
+      "phase": [
+        "review"
+      ],
+      "intent": "security",
+      "overlay": false,
+      "when_not": "running an active live pentest (use strix)",
+      "conflicts_with": [
+        "strix"
+      ]
     },
     {
       "name": "ui-ux-pro-max",
@@ -617,7 +798,19 @@
         "scripts/validate_data.py": "78afcf554f71644cf6c2c5201fba6fded1c77c4a8e362376cf4826720374ae65"
       },
       "notes": "umbrella skill of the ui-ux-pro-max pack; self-contained (bundled data + search.py)",
-      "category": "design"
+      "category": "design",
+      "phase": [
+        "produce"
+      ],
+      "intent": "ui-design",
+      "overlay": false,
+      "when_not": "backend code; a quick throwaway prototype (use prototype)",
+      "conflicts_with": [
+        "apple-design",
+        "mobile-native",
+        "prototype",
+        "emil-design-eng"
+      ]
     },
     {
       "name": "token-audit",
@@ -639,7 +832,14 @@
         "SKILL.md": "7f55683c804ea00d83ac24721d4f4ee7541cda00144cb9623b657900fe932c04"
       },
       "notes": "flagship from the design-system-ops pack",
-      "category": "design-system"
+      "category": "design-system",
+      "phase": [
+        "review"
+      ],
+      "intent": "design-system",
+      "overlay": false,
+      "when_not": "one-off UI with no design system to audit",
+      "conflicts_with": []
     },
     {
       "name": "component-audit",
@@ -661,7 +861,14 @@
         "SKILL.md": "5e4a1b18cd7c671f451bdf65876bf6365d0eb245b8ad00e5c4e7f8838a93a5ae"
       },
       "notes": "flagship from the design-system-ops pack",
-      "category": "design-system"
+      "category": "design-system",
+      "phase": [
+        "review"
+      ],
+      "intent": "design-system",
+      "overlay": false,
+      "when_not": "one-off UI with no component library",
+      "conflicts_with": []
     },
     {
       "name": "drift-detection",
@@ -683,7 +890,14 @@
         "SKILL.md": "effe0cb47ab0301adc36a960dab6b8d669c667cef447d854326cc1dccf2067de"
       },
       "notes": "flagship from the design-system-ops pack",
-      "category": "design-system"
+      "category": "design-system",
+      "phase": [
+        "review"
+      ],
+      "intent": "design-system",
+      "overlay": false,
+      "when_not": "a brand-new design system with no implementation to compare",
+      "conflicts_with": []
     },
     {
       "name": "animations",
@@ -719,7 +933,43 @@
         "references/review-animations/STANDARDS.md": "2d2c28e9fe98dd55a879bafa1684827c812eb31f6b63fe578141d3978ddc664e"
       },
       "notes": "umbrella merging emilkowalski's 5 animation skills as references",
-      "category": "animation"
+      "category": "animation",
+      "phase": [
+        "produce",
+        "review"
+      ],
+      "intent": "animation",
+      "overlay": false,
+      "when_not": "static layout work with no motion",
+      "conflicts_with": []
+    },
+    {
+      "name": "skill-router",
+      "status": "ship",
+      "owner_type": "owned",
+      "upstream_repository": null,
+      "upstream_path": null,
+      "upstream_ref": null,
+      "licence": "MIT",
+      "licence_holder": "Savan Agrawal",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "verified": true,
+      "snapshot_sha256": null,
+      "files": {
+        "SKILL.md": "b32ebad8a79ab093f7f968a28cafd5526ae56b3ac510ae5b686ed512c2afad6b"
+      },
+      "notes": "original work: picks and sequences skills across phases from the routing fields in this manifest",
+      "category": "meta",
+      "phase": [
+        "understand"
+      ],
+      "intent": "routing",
+      "overlay": false,
+      "when_not": "a trivial one-step request that maps to a single skill or to none",
+      "conflicts_with": []
     }
   ]
 }

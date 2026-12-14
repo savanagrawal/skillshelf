@@ -3,6 +3,7 @@
   "default": "lean",
   "profiles": {
     "lean": [
+      "skill-router",
       "ponytail",
       "web-security-review",
       "web-design-guidelines",
@@ -42,6 +43,7 @@
       "i-have-adhd"
     ],
     "all": [
+      "skill-router",
       "apple-design",
       "break-ui",
       "emil-design-eng",

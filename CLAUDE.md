@@ -7,7 +7,7 @@ file is guidance for an agent working on this repo itself.
 
 One clean copy of each skill, with its provenance and licence recorded in
 `manifests/skills.json` and `THIRD_PARTY.md`. Skills live in `skills/<name>/` as a
-`SKILL.md` plus helper files. Per-agent glue lives in each skill's `adapters/`.
+`SKILL.md` plus helper files. Per-agent glue lives in each skill's `agents/`.
 
 ## Rules that matter here
 

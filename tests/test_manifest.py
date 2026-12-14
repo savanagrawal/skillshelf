@@ -9,7 +9,9 @@ MANIFEST = json.loads((ROOT / "manifests" / "skills.json").read_text())
 PROFILES = json.loads((ROOT / "manifests" / "profiles.json").read_text())
 
 SKILL_NAMES = {s["name"] for s in MANIFEST["skills"]}
-REQUIRED_FIELDS = {"name", "status", "owner_type", "licence", "verified", "files", "agents", "category"}
+REQUIRED_FIELDS = {"name", "status", "owner_type", "licence", "verified", "files", "agents",
+                   "category", "phase", "intent"}
+PHASES = {"understand", "plan", "produce", "review"}
 
 
 def test_skill_entries_have_required_fields():
@@ -35,6 +37,33 @@ def test_third_party_skills_record_an_upstream_unless_held():
         if s["owner_type"] == "third_party" and s["status"] == "ship":
             assert s.get("upstream_repository"), (
                 f"{s['name']}: shipped third-party skill needs an upstream repository")
+
+
+def test_verified_skills_have_valid_routing():
+    for s in MANIFEST["skills"]:
+        if not s.get("verified"):
+            continue
+        name = s["name"]
+        assert isinstance(s.get("phase"), list) and s["phase"], f"{name}: needs a non-empty phase list"
+        bad = set(s["phase"]) - PHASES
+        assert not bad, f"{name}: unknown phase(s) {bad}"
+        assert isinstance(s.get("intent"), str) and s["intent"], f"{name}: needs an intent"
+        assert isinstance(s.get("overlay", False), bool), f"{name}: overlay must be a bool"
+        assert isinstance(s.get("conflicts_with", []), list), f"{name}: conflicts_with must be a list"
+
+
+def test_conflicts_reference_known_skills():
+    for s in MANIFEST["skills"]:
+        for c in s.get("conflicts_with", []):
+            assert c in SKILL_NAMES, f"{s['name']}: conflicts_with unknown skill '{c}'"
+            assert c != s["name"], f"{s['name']}: cannot conflict with itself"
+
+
+def test_conflicts_are_symmetric():
+    conf = {s["name"]: set(s.get("conflicts_with", [])) for s in MANIFEST["skills"]}
+    for name, others in conf.items():
+        for o in others:
+            assert name in conf.get(o, set()), f"{name} conflicts with {o}, but {o} does not list {name}"
 
 
 def test_profiles_reference_known_skills():
