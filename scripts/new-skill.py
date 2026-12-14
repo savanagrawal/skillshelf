@@ -29,6 +29,14 @@ def main() -> int:
     p.add_argument("name", help="lowercase-with-hyphens")
     p.add_argument("--holder", help="copyright holder for the manifest")
     p.add_argument("--category", default="misc", help="catalog group, e.g. design, engineering")
+    p.add_argument("--phase", nargs="+", default=["produce"],
+                   choices=["understand", "plan", "produce", "review"],
+                   metavar="PHASE", help="router phase(s): understand plan produce review")
+    p.add_argument("--intent", help="router intent slug (default: the skill name)")
+    p.add_argument("--conflicts", nargs="*", default=[], metavar="SKILL",
+                   help="skills that do the same job; keep symmetric in the manifest")
+    p.add_argument("--when-not", dest="when_not", default="",
+                   help="one line: when NOT to use this skill")
     args = p.parse_args()
 
     name = args.name
@@ -55,14 +63,19 @@ def main() -> int:
         "name": name, "status": "ship", "owner_type": "owned",
         "upstream_repository": None, "upstream_path": None, "upstream_ref": None,
         "licence": "MIT", "licence_holder": args.holder, "agents": ["claude", "codex"],
-        "verified": True, "snapshot_sha256": None, "files": files, "notes": "original work",
+        "verified": False, "snapshot_sha256": None, "files": files, "notes": "original work",
         "category": args.category,
+        "phase": args.phase, "intent": args.intent or name,
+        "overlay": False, "when_not": args.when_not, "conflicts_with": args.conflicts,
     })
     MANIFEST.write_text(json.dumps(data, indent=2) + "\n")
 
-    print(f"created skills/{name}/ and added it to the manifest.")
+    print(f"created skills/{name}/ and added it to the manifest "
+          f"(phase {', '.join(args.phase)}, intent '{args.intent or name}').")
     print(f"next: write {skill_md.relative_to(ROOT)} (the description is the trigger; "
           f"see docs/authoring.md), then run scripts/skills.py validate.")
+    print("it starts unverified, so it stays out of the routing table until you set "
+          "\"verified\": true and run: python3 scripts/skills.py route --write")
     print(f"to use it in an agent once written: "
           f"python3 scripts/install.py --agent claude --skill {name}")
     return 0

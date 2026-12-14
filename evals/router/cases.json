@@ -1,0 +1,35 @@
+{
+  "description": "Router eval cases. 'gold' is the set of bundled skills a well-routed agent should select for the prompt. Scored by scripts/skills.py-independent score.py against results.json.",
+  "cases": [
+    {
+      "id": "endpoint-tested-secure",
+      "prompt": "Build a fast endpoint to list orders from our SQL database, with tests, then check it for security.",
+      "gold": ["dotnet-webapi", "tdd", "optimizing-ef-core-queries", "web-security-review", "ponytail"],
+      "note": "Spans produce (API, test-first, lean) and review (query cost, then exposure). The multi-phase showcase."
+    },
+    {
+      "id": "mobile-settings-native",
+      "prompt": "Redesign the settings screen of our mobile web app so it feels native, then review the transitions for jank.",
+      "gold": ["mobile-native", "animations"],
+      "note": "produce: native-feel mobile UI; review: motion. Should not pull the whole UI-design cluster at once."
+    },
+    {
+      "id": "paper-then-reproduce",
+      "prompt": "Give me a detailed summary of this genomics paper, then help me set up a reproducible experiment to replicate its main accessibility result.",
+      "gold": ["paper-notes", "experiment-ledger"],
+      "note": "produce: scientific summary; plan: reproducible experiment tracking. Two different intents."
+    },
+    {
+      "id": "design-system-drift",
+      "prompt": "Our design system has drifted. Audit the design tokens and find where components re-implement patterns off-system.",
+      "gold": ["token-audit", "drift-detection"],
+      "note": "Two distinct design-system review jobs; component-audit is adjacent but not the token/drift ask."
+    },
+    {
+      "id": "plan-then-lean-refactor",
+      "prompt": "Plan a refactor of this tangled payments module, then make the smallest change that actually works.",
+      "gold": ["codebase-design", "ponytail"],
+      "note": "plan: module/interface design; produce: minimal change. Baseline often picks only one phase."
+    }
+  ]
+}
