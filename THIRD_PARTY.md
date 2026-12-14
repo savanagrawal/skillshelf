@@ -43,4 +43,5 @@ Generated from `manifests/skills.json`; keep it in step with that file.
 
 | Skill | Author | Licence |
 | --- | --- | --- |
+| skill-router | Savan Agrawal | MIT (this repo's licence) |
 | web-security-review | Savan Agrawal | MIT (this repo's licence) |

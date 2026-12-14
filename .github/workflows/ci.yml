@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    # Weekly, Monday 07:00 UTC: runs the check-updates nudge below.
+    - cron: "0 7 * * 1"
 
 jobs:
   check:

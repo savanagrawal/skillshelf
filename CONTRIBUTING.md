@@ -1,20 +1,23 @@
 # Contributing
 
-Thanks for wanting to add to this. There are three different things you might be doing,
-and only one of them is a pull request here.
+This is a private repo, so most of the time it is just you (or a teammate) adding to it.
+The rules below matter most if you ever make it public, so they are written for that day.
+There are three different things you might be doing.
 
 ## Which of these are you doing?
 
-1. **Adding a skill for your own project.** Do this in your own fork or clone. Project-
-   specific skills (anything tied to one company's repos, tools or domain) belong there,
-   not in a pull request to this repo.
-2. **Importing an existing GitHub skill into your copy.** Use the tooling, not copy-paste,
-   so provenance is recorded:
+1. **Adding a skill for one project.** Keep it in a private branch or your own copy.
+   Project-specific skills (anything tied to one company's repos, tools or domain) stay out
+   of anything you might publish.
+2. **Importing an existing GitHub skill.** Use the tooling, not copy-paste, so provenance is
+   recorded:
    ```sh
    python3 scripts/skills.py add <owner/repo> <path/to/skill> --ref <commit> --licence <spdx>
    ```
    It copies the skill in, keeps its LICENSE, and writes a `manifests/skills.json` row.
-3. **Contributing a skill back to this repo.** A pull request. Read the rest of this file.
+3. **Adding a skill to the shared pack.** A commit (or a pull request, if others work here
+   too). Read the rest of this file: it is the bar a skill must clear to belong in a pack you
+   might open up.
 
 ## The publish rule
 
@@ -40,8 +43,14 @@ tooling, are not published. They are listed as "install from upstream" pointers 
 1. `python3 scripts/new-skill.py my-skill` to scaffold it.
 2. Write it. `docs/authoring.md` covers the one thing that matters most: the description
    is what makes an agent reach for the skill, so say plainly when to use it and when not.
-3. Add it to a profile in `manifests/profiles.json` if it fits one.
-4. `python3 scripts/skills.py validate` and the tests must pass.
+3. Declare its routing in its `manifests/skills.json` entry so the router can place it:
+   `phase` (understand, plan, produce or review), `intent` (a short job slug; reuse an
+   existing one if the skill competes for that job), `overlay` (true only if it modifies
+   how another skill produces, like `ponytail`), `when_not` (one line), and `conflicts_with`
+   (skills that do the same job). `conflicts_with` must be symmetric: if you add B to A, add
+   A to B. See `docs/routing.md`.
+4. Add it to a profile in `manifests/profiles.json` if it fits one.
+5. `python3 scripts/skills.py validate` and the tests must pass.
 
 ## Adding a copy of an upstream skill
 
@@ -50,9 +59,12 @@ hashes. Then confirm the skill's own `LICENSE` is in its folder and that `THIRD_
 lists it. Do not hand-edit copied skill content beyond what is needed to make it generic;
 record any change in the manifest's `notes`.
 
-## Pull request checklist
+## Before you commit (or open a PR)
 
 - `python3 scripts/skills.py validate` passes.
-- `python3 -m pytest` (or `python3 -m unittest discover -s tests`) passes.
+- `python3 tests/test_manifest.py` passes (needs no pytest; `python3 -m pytest -q` also
+  works where pytest is installed, which is what CI runs). Note that `unittest discover`
+  finds nothing here, since the checks are plain functions, not `TestCase` methods.
 - Third-party skills keep their LICENSE and appear in `THIRD_PARTY.md`.
-- Commits are signed off (`git commit -s`) so the skill's provenance is traceable (DCO).
+- If you plan to open the repo up, sign off commits (`git commit -s`) so provenance is
+  traceable (DCO). Optional while it is private and just you.

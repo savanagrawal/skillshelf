@@ -4,6 +4,10 @@ A portable pack of agent skills you can install into Claude Code, Codex, and oth
 skill-aware agents from one source. Every skill is either original here or a pinned,
 properly-licensed copy of an upstream skill, with its provenance recorded.
 
+This is a private repo: a personal (or small-team) pack you install into your own agents.
+The licensing and provenance discipline is kept anyway, so the repo can be opened up later
+without untangling anything.
+
 A skill is a folder with a `SKILL.md` (a short description of what it does and when to
 use it) plus any helper files. A skill-aware agent reads the description and decides on
 its own when a skill is worth using, so you get the behaviour without having to remember
@@ -34,6 +38,14 @@ The shipped skills and where each comes from are in `manifests/skills.json`, and
 upstream licence is listed in `THIRD_PARTY.md`. The README catalog table is generated
 from the manifest; run `python3 scripts/skills.py list` to print it.
 
+## Using several skills at once
+
+Plain description-matching picks one skill well, but a request that needs a plan, then
+code, then a review needs several. The `skill-router` skill handles that: it decomposes the
+request, picks one skill per job from the manifest's routing fields, and orders them before
+work starts. `python3 scripts/skills.py route` prints the routing table it reads.
+See `docs/routing.md`.
+
 ## Three things you can do
 
 - **Create your own skill.** `python3 scripts/new-skill.py my-skill` scaffolds a skill
@@ -42,11 +54,13 @@ from the manifest; run `python3 scripts/skills.py list` to print it.
 - **Import a skill from GitHub into your copy.** `python3 scripts/skills.py add
   <repo> <path> --ref <commit> --licence <spdx>` copies it in, keeps its LICENSE, and
   records its provenance for you.
-- **Contribute a skill back here.** See `CONTRIBUTING.md`. Contributions must be generic
-  (no one organisation's internals) and carry a redistributable licence.
+- **Keep it shareable.** If you ever open this repo up, `CONTRIBUTING.md` has the rules a
+  skill must meet to ship (generic, redistributable licence, self-contained). Following them
+  now means nothing has to be reworked later.
 
-Using this repo as a base you extend privately is the common case: your project-specific
-skills belong in your own fork, not in a pull request here.
+Extending this pack for your own work is the main use: project-specific skills (anything
+tied to one company's repos, tools or domain) go in a private branch or your own copy, kept
+out of anything you might publish.
 
 ## Keeping copies current
 

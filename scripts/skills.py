@@ -67,6 +67,37 @@ def parse_frontmatter(skill_md: Path) -> dict:
     return fields
 
 
+def read_description(skill_md: Path) -> str:
+    """Return a skill's full description, handling YAML folded/literal blocks.
+
+    parse_frontmatter only keeps the key line, so for a `description: >` block it
+    returns just ">". Routing and overlap work needs the real text, so collect the
+    indented continuation lines up to the next top-level key.
+    """
+    text = skill_md.read_text()
+    m = re.match(r"^---\n(.*?)\n---\n", text, re.DOTALL)
+    if not m:
+        return ""
+    fm = m.group(1)
+    dm = re.search(r"^description:\s*(.*)$", fm, re.MULTILINE)
+    if not dm:
+        return ""
+    first = dm.group(1).strip()
+    if first and first not in (">", "|", ">-", "|-", ">+", "|+"):
+        return first
+    out: list[str] = []
+    started = False
+    for line in fm.splitlines():
+        if re.match(r"^description:\s*", line):
+            started = True
+            continue
+        if started:
+            if re.match(r"^[A-Za-z0-9_-]+:", line):  # next top-level key
+                break
+            out.append(line.strip())
+    return " ".join(x for x in out if x).strip()
+
+
 def git(*args: str, cwd: Path | None = None) -> str:
     return subprocess.run(
         ["git", *args], cwd=cwd, check=True, capture_output=True, text=True
@@ -151,6 +182,42 @@ def cmd_list(_: argparse.Namespace) -> int:
             src = "own" if s.get("owner_type") == "owned" else (
                 s.get("upstream_repository") or "").replace("https://github.com/", "")
             print(f"  {s['name']:<{w}}  {s.get('status',''):<7}  {s.get('licence',''):<11}  {src}")
+    return 0
+
+
+PHASE_ORDER = ["understand", "plan", "produce", "review"]
+
+
+def cmd_route(_: argparse.Namespace) -> int:
+    """Print the routing table grouped by phase, for picking and sequencing skills.
+
+    It lists every candidate per phase with its intent, when-not line, overlay flag and
+    conflicts; it does not choose. The agent reads the table, picks one skill per lens,
+    resolves conflicts and sequences them. See the skill-router skill.
+    """
+    data = load_manifest()
+    by_phase: dict[str, list[dict]] = {ph: [] for ph in PHASE_ORDER}
+    for s in data["skills"]:
+        if s["name"] == "skill-router" or not s.get("verified"):
+            continue
+        for ph in s.get("phase", []):
+            by_phase.setdefault(ph, []).append(s)
+
+    for ph in PHASE_ORDER:
+        items = by_phase.get(ph, [])
+        if not items:
+            continue
+        print(f"\n== {ph} ==")
+        for s in sorted(items, key=lambda s: (s.get("intent", ""), s["name"])):
+            overlay = " [overlay]" if s.get("overlay") else ""
+            print(f"  {s['name']} ({s.get('intent', '')}){overlay}")
+            if s.get("when_not"):
+                print(f"      not when: {s['when_not']}")
+            if s.get("conflicts_with"):
+                print(f"      conflicts: {', '.join(s['conflicts_with'])}")
+
+    print("\nPick one skill per lens; skills that list each other under conflicts do the "
+          "same job, so choose one. Order by phase: plan, produce, then review.")
     return 0
 
 
@@ -292,9 +359,13 @@ def cmd_lint(args: argparse.Namespace) -> int:
     for s in data["skills"]:
         if not s.get("verified"):
             continue
+        # skill-router's description spans every domain by design, so it would flag
+        # against everything; it is not a peer competing for the same tasks.
+        if s["name"] == "skill-router":
+            continue
         smd = SKILLS_DIR / s["name"] / "SKILL.md"
         if smd.is_file():
-            descs[s["name"]] = _desc_tokens(parse_frontmatter(smd).get("description", ""))
+            descs[s["name"]] = _desc_tokens(read_description(smd))
     names = sorted(descs)
     flagged = 0
     for i, a in enumerate(names):
@@ -319,6 +390,8 @@ def main() -> int:
     sub.add_parser("list", help="print the catalog from the manifest")
     sub.add_parser("check-updates", help="report pins behind upstream (read-only)")
 
+    sub.add_parser("route", help="print the routing table (phases x skills) for picking skills")
+
     ln = sub.add_parser("lint", help="flag skills whose descriptions overlap")
     ln.add_argument("--threshold", type=float, default=0.35, help="Jaccard overlap to flag")
     ln.add_argument("--fail", action="store_true", help="exit non-zero if any pair is flagged")
@@ -340,7 +413,7 @@ def main() -> int:
     args = p.parse_args()
     return {
         "validate": cmd_validate, "list": cmd_list, "check-updates": cmd_check_updates,
-        "lint": cmd_lint, "add": cmd_add, "update": cmd_update,
+        "route": cmd_route, "lint": cmd_lint, "add": cmd_add, "update": cmd_update,
     }[args.cmd](args)
 
 

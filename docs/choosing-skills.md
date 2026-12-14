@@ -42,3 +42,10 @@ They do not tell the agent what to pick. The description does.
 
 The repo stays usable not by having fewer skills, but by keeping the set an agent sees at once
 small (profiles) and each description sharp (authoring + lint).
+
+## At runtime: using several at once
+
+The levers above get the right single skill picked. When one request needs several skills
+together (plan, then build, then review), that is the `skill-router` skill's job: it
+decomposes the request, picks one skill per job from the routing fields in the manifest,
+and orders them. See `docs/routing.md`.
