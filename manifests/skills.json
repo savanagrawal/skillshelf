@@ -494,7 +494,8 @@
       "licence_holder": "ayghri",
       "agents": [
         "claude",
-        "codex"
+        "codex",
+        "gemini"
       ],
       "verified": true,
       "snapshot_sha256": null,
