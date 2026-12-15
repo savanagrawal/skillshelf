@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "default": "lean",
+  "profiles": {
+    "lean": [
+      "skill-router",
+      "ponytail",
+      "web-security-review",
+      "web-design-guidelines",
+      "paper-notes",
+      "break-ui"
+    ],
+    "frontend": [
+      "apple-design",
+      "break-ui",
+      "emil-design-eng",
+      "mobile-native",
+      "prototype",
+      "web-design-guidelines",
+      "ui-ux-pro-max",
+      "animations"
+    ],
+    "dotnet": [
+      "dotnet-webapi",
+      "create-datadriven-aspnetcore",
+      "optimizing-ef-core-queries"
+    ],
+    "research": [
+      "paper-notes",
+      "experiment-ledger"
+    ],
+    "security": [
+      "web-security-review",
+      "strix"
+    ],
+    "productivity": [
+      "ponytail",
+      "tdd",
+      "codebase-design",
+      "diagnosing-bugs",
+      "grilling",
+      "grill-me",
+      "i-have-adhd"
+    ],
+    "all": [
+      "skill-router",
+      "apple-design",
+      "break-ui",
+      "emil-design-eng",
+      "mobile-native",
+      "prototype",
+      "grill-me",
+      "grilling",
+      "tdd",
+      "codebase-design",
+      "diagnosing-bugs",
+      "dotnet-webapi",
+      "create-datadriven-aspnetcore",
+      "optimizing-ef-core-queries",
+      "ponytail",
+      "paper-notes",
+      "i-have-adhd",
+      "experiment-ledger",
+      "web-design-guidelines",
+      "web-security-review",
+      "ui-ux-pro-max",
+      "token-audit",
+      "component-audit",
+      "drift-detection",
+      "animations",
+      "strix"
+    ],
+    "design-system": [
+      "token-audit",
+      "component-audit",
+      "drift-detection",
+      "ui-ux-pro-max"
+    ],
+    "seo": [
+      "claude-seo"
+    ]
+  }
+}

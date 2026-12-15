@@ -6,6 +6,22 @@ venv/
 .pytest_cache/
 .ruff_cache/
 
+# Secrets and credentials (never commit these)
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.keystore
+id_rsa
+id_ed25519
+credentials.json
+secrets.json
+.netrc
+.npmrc
+.pypirc
+
 # Local install state (symlink bookkeeping, backups)
 .skillshelf-state/
 *.local.json
